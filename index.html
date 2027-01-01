@@ -37,7 +37,7 @@ body{
   padding:16px 12px 32px;
 }
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
-input{font-family:inherit}
+input,select{font-family:inherit}
 .shell{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
 
 /* ===== Header ===== */
@@ -64,6 +64,13 @@ input{font-family:inherit}
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
   padding:8px 12px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(6px);
 }
+.gear-btn{
+  width:38px;height:38px;border-radius:12px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:17px;display:grid;place-items:center;
+  backdrop-filter:blur(6px);transition:.2s;
+}
+.gear-btn:active{transform:scale(.94)}
 .hero-stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .hstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 8px;text-align:center;backdrop-filter:blur(6px)}
 .hstat b{display:block;font-size:23px;font-weight:900;line-height:1.2}
@@ -198,7 +205,6 @@ input{font-family:inherit}
 .toast.show{transform:translate(-50%,0)}
 .toast.ok{background:linear-gradient(135deg,#059669,#10b981)}
 .toast.err{background:linear-gradient(135deg,#b91c1c,#ef4444)}
-.toast .undo{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:9px;font-size:11.5px;font-weight:900}
 
 .backup-note{margin-top:14px;padding:11px 13px;border-radius:13px;background:#f8fafc;border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--muted);text-align:center}
 .backup-note.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}
@@ -220,7 +226,63 @@ input{font-family:inherit}
 .sync-pill.connecting .sd{background:#fbbf24;animation:pulse 1.2s infinite}
 .sync-pill.offline .sd{background:#f87171}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.sync-hero{display:flex;flex-direction:column;align-items:flex-end;gap:0}
+.sync-pill.offline-locked{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.4);color:#fecaca}
+.sync-pill.offline-locked .sd{background:#f87171}
+.sync-hero{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+
+.role-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;
+  font-size:10.5px;font-weight:800;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:#cbd5e1;
+}
+.role-pill.master{
+  background:rgba(16,185,129,.22);border-color:rgba(52,211,153,.4);
+  color:#a7f3d0;
+}
+
+/* ===== V4: قفل دکمه‌ها و مودال تنظیمات ===== */
+.disabled-action{
+  opacity:0.45 !important;
+  pointer-events:none !important;
+  filter:grayscale(1) !important;
+  cursor:not-allowed;
+}
+
+.settings-modal{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(15,23,42,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:16px;
+}
+.settings-modal.open{display:flex;animation:fade .2s ease}
+.settings-content{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:22px;width:100%;max-width:340px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  text-align:center;
+}
+.settings-content h3{margin:0 0 6px;font-size:18px;font-weight:900}
+.settings-content p{margin:0 0 15px;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.8}
+.settings-content input,.settings-content select{
+  width:100%;padding:12px;margin-bottom:10px;
+  border:1.5px solid var(--line);border-radius:12px;
+  font-family:inherit;font-size:14px;font-weight:800;text-align:center;
+  background:#f8fafc;color:var(--ink);outline:none;
+  -webkit-appearance:none;appearance:none;
+  transition:.2s;
+}
+.settings-content input:focus,.settings-content select:focus{
+  border-color:var(--blue);background:#fff;
+  box-shadow:0 0 0 4px rgba(59,130,246,.12);
+}
+.settings-btns{display:flex;gap:10px;margin-top:6px}
+.settings-btns button{flex:1;padding:12px;border-radius:12px;font-size:13px;font-weight:900;transition:.15s}
+.settings-btns .ok{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 0 #047857}
+.settings-btns .ok:active{transform:translateY(3px);box-shadow:0 1px 0 #047857}
+.settings-btns .cancel{background:#f1f5f9;color:#64748b}
+
 .sync-settings{margin-top:10px;padding:11px 13px;border-radius:13px;background:#f8fafc;border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--muted)}
 .sync-settings input{width:100%;padding:9px 10px;margin-top:6px;border:1.5px solid var(--line);border-radius:11px;font-size:12px;font-weight:700;background:#fff;color:var(--ink);outline:none}
 .sync-settings input:focus{border-color:var(--blue)}
@@ -238,12 +300,16 @@ input{font-family:inherit}
         <div class="logo">🧱</div>
         <div>
           <h1>انبار کاوش بتن</h1>
-          <p>مدیریت تولید و خروجی کارگاه</p>
+          <p>مدیریت تولید و خروجی کارگاه • نسخه ۴</p>
         </div>
       </div>
       <div class="sync-hero">
-        <div class="date-pill" id="todayDate">—</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="gear-btn" onclick="openRoleSettings()" title="تنظیمات دستگاه">⚙️</button>
+          <div class="date-pill" id="todayDate">—</div>
+        </div>
         <div class="sync-pill connecting" id="syncBadge"><span class="sd"></span><span id="syncText">🟡 در حال اتصال...</span></div>
+        <div class="role-pill" id="rolePill">🏢 دفتر (Replica)</div>
       </div>
     </div>
     <div class="hero-stats">
@@ -326,10 +392,10 @@ input{font-family:inherit}
     <button class="btn-ghost btn-danger-soft" onclick="clearHistory()">🗑 پاک کردن لیست تاریخچه</button>
   </section>
 
-  <div class="footer-note">گروه تولیدی کاوش بتن • نسخه ۳</div>
+  <div class="footer-note">گروه تولیدی کاوش بتن • نسخه ۴ (Master/Replica)</div>
 </div>
 
-<!-- MODAL -->
+<!-- MODAL ثبت آمار -->
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
   <div class="sheet">
     <div class="sheet-head">
@@ -361,12 +427,43 @@ input{font-family:inherit}
   </div>
 </div>
 
+<!-- MODAL تنظیمات نقش دستگاه (V4) -->
+<div class="settings-modal" id="roleModal" onclick="if(event.target===this)closeRoleSettings()">
+  <div class="settings-content">
+    <h3>⚙️ تنظیمات دستگاه</h3>
+    <p>برای تغییر نقش، رمز عبور را وارد کنید</p>
+    <input type="password" id="rolePassword" placeholder="رمز عبور" inputmode="numeric" autocomplete="off">
+    <select id="roleSelect" style="display:none">
+      <option value="master">🏭 کارگاه (Master - همیشه فعال)</option>
+      <option value="replica">🏢 دفتر (Replica - فقط آنلاین)</option>
+    </select>
+    <div class="settings-btns">
+      <button class="ok" id="checkPassBtn" onclick="checkRolePassword()">تایید رمز</button>
+      <button class="ok" id="saveRoleBtn" onclick="saveRole()" style="display:none">ذخیره نقش</button>
+      <button class="cancel" onclick="closeRoleSettings()">بستن</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 /* ================== داده‌ها ================== */
 const STORAGE_KEY = "kavosh_v3_db";
 const OLD_KEY = "kavosh_v2_db";
+
+/* ================== Master-Replica (V4) ================== */
+const ROLE_KEY     = "kavosh_v4_role";
+const PENDING_KEY  = "kavosh_v4_pending";
+const QUEUE_KEY    = "kavosh_v4_queue";
+let deviceRole        = localStorage.getItem(ROLE_KEY) || "replica"; // پیش‌فرض: دفتر (محدود)
+let offlineQueue      = [];
+let pendingLocalChanges = localStorage.getItem(PENDING_KEY) === '1';
+let syncState         = 'connecting'; // 'online' | 'connecting' | 'offline'
+try {
+  const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+  if (Array.isArray(q)) offlineQueue = q;
+} catch(e) { offlineQueue = []; }
 
 const SVG_BLOCK = (body, edge, hole) => `
 <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
@@ -414,7 +511,6 @@ function freshItems(){
 }
 
 const SUPABASE_URL = 'https://wmobmubxmarnflhisqso.supabase.co';
-// The configured key can be replaced from the Backup panel; saved locally on this device.
 const SUPABASE_KEY = 'sb_publishable_Q0ZTCkaeazyTGUupkteFlA__xt_vDO8';
 const SYNC_CONFIG_KEY = 'kavosh_v3_supabase_config';
 let supabaseClient = null;
@@ -422,11 +518,23 @@ let cloudReady = false;
 let applyingRemote = false;
 
 function setSyncStatus(status){
+  syncState = status;
   const badge=document.getElementById('syncBadge'), text=document.getElementById('syncText');
   if(!badge||!text) return;
   badge.className='sync-pill '+status;
-  text.textContent=status==='online'?'🟢 آنلاین و متصل به پایگاه ابری':status==='connecting'?'🟡 در حال اتصال...':'🔴 آفلاین (ذخیره محلی)';
+  text.textContent = status==='online'
+    ? '🟢 آنلاین و متصل به پایگاه ابری'
+    : status==='connecting'
+      ? '🟡 در حال اتصال...'
+      : '🔴 آفلاین (ذخیره محلی)';
+
+  // اگر دستگاه Master است و صف آفلاین دارد، به‌محض اتصال پوش کن
+  if (status === 'online' && offlineQueue.length > 0 && deviceRole === 'master'){
+    pushCloudState();
+  }
+  applyRoleRestrictions();
 }
+
 function savedSyncConfig(){
   try{return JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY)||'null')||{};}catch(e){return {};}
 }
@@ -465,6 +573,12 @@ function subscribeRealtime(){
 }
 async function fetchCloudState(){
   if(!supabaseClient) return;
+  // اگر این دستگاه Master است و تغییرات آفلاینِ ارسال‌نشده دارد → ابتدا پوش کن
+  if(deviceRole === 'master' && (offlineQueue.length > 0 || pendingLocalChanges)){
+    await pushCloudState();
+    setSyncStatus('online');
+    return;
+  }
   try{
     const {data:row,error}=await supabaseClient.from('app_state').select('data').eq('id','main').maybeSingle();
     if(error) throw error;
@@ -486,6 +600,11 @@ async function pushCloudState(){
   try{
     const {error}=await supabaseClient.from('app_state').upsert({id:'main',data:data,updated_at:new Date().toISOString()});
     if(error) throw error;
+    // پاک کردن صف آفلاین و پرچم تغییرات محلی پس از موفقیت
+    offlineQueue = [];
+    pendingLocalChanges = false;
+    try{ localStorage.setItem(QUEUE_KEY, "[]"); }catch(e){}
+    try{ localStorage.setItem(PENDING_KEY, '0'); }catch(e){}
     setSyncStatus('online');
   }catch(e){setSyncStatus('offline');}
 }
@@ -510,13 +629,18 @@ async function load(){
     data.date=todayKey();PRODUCTS.forEach(p=>{data.items[p.key].prod=0;data.items[p.key].exit=0;});data.log=[];
     try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
   }
-  // Local data is displayed immediately; remote load follows asynchronously.
   setSyncStatus('connecting');
   startSupabase();
 }
 function save(){
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
-  if(cloudReady && !applyingRemote) pushCloudState();
+  if(syncState === 'online' && !applyingRemote){
+    pushCloudState();
+  } else if (!applyingRemote){
+    // تغییرات آفلاین (Master): علامت‌گذاری برای پوش بعدی
+    pendingLocalChanges = true;
+    try{ localStorage.setItem(PENDING_KEY, '1'); }catch(e){}
+  }
 }
 function applySyncConfig(){
   const url=(document.getElementById('syncUrl').value||SUPABASE_URL).trim();
@@ -526,6 +650,87 @@ function applySyncConfig(){
   cloudReady=false;supabaseClient=null;
   setSyncStatus('connecting');startSupabase();
   toast('تنظیمات اتصال ذخیره شد','ok');
+}
+
+/* ================== Master-Replica: تنظیمات نقش ================== */
+function openRoleSettings(){
+  document.getElementById('roleModal').classList.add('open');
+  document.getElementById('rolePassword').value = '';
+  document.getElementById('rolePassword').style.display = 'block';
+  document.getElementById('checkPassBtn').style.display = 'block';
+  document.getElementById('roleSelect').style.display = 'none';
+  document.getElementById('saveRoleBtn').style.display = 'none';
+  setTimeout(()=>document.getElementById('rolePassword').focus(), 100);
+}
+function closeRoleSettings(){
+  document.getElementById('roleModal').classList.remove('open');
+}
+function checkRolePassword(){
+  if(document.getElementById('rolePassword').value === '1405'){
+    document.getElementById('rolePassword').style.display = 'none';
+    document.getElementById('checkPassBtn').style.display = 'none';
+    document.getElementById('roleSelect').style.display = 'block';
+    document.getElementById('saveRoleBtn').style.display = 'block';
+    document.getElementById('roleSelect').value = deviceRole;
+  } else {
+    toast('رمز عبور اشتباه است!','err');
+  }
+}
+function saveRole(){
+  const oldRole = deviceRole;
+  deviceRole = document.getElementById('roleSelect').value;
+  localStorage.setItem(ROLE_KEY, deviceRole);
+  closeRoleSettings();
+  toast(`نقش دستگاه به ${deviceRole === 'master' ? 'کارگاه' : 'دفتر'} تغییر یافت`,'ok');
+  // اگر نقش به Master تغییر کرد و آنلاین هستیم، دیتا را با سرور همگام کن
+  if(deviceRole === 'master' && oldRole !== 'master' && syncState === 'online'){
+    fetchCloudState();
+  }
+  applyRoleRestrictions();
+}
+
+function canModify(){
+  return !(deviceRole === 'replica' && syncState !== 'online');
+}
+
+function applyRoleRestrictions(){
+  const isOnline  = (syncState === 'online');
+  const isReplica = (deviceRole === 'replica');
+  const shouldDisable = (isReplica && !isOnline);
+
+  // دکمه‌های ثبت آمار روی کارت‌ها
+  document.querySelectorAll('.btn-add').forEach(btn =>
+    btn.classList.toggle('disabled-action', shouldDisable)
+  );
+  // دکمه‌های ثبت تولید/خروج در مودال
+  document.querySelectorAll('.btn-prod, .btn-exit').forEach(btn =>
+    btn.classList.toggle('disabled-action', shouldDisable)
+  );
+  // دکمه‌های حذف در تاریخچه
+  document.querySelectorAll('.hdel').forEach(btn =>
+    btn.classList.toggle('disabled-action', shouldDisable)
+  );
+  // دکمه‌های بازنشانی در تاریخچه
+  document.querySelectorAll('#panel-history .btn-danger-soft').forEach(btn =>
+    btn.classList.toggle('disabled-action', shouldDisable)
+  );
+
+  // به‌روزرسانی نقش‌پیل
+  const rolePill = document.getElementById('rolePill');
+  if(rolePill){
+    rolePill.textContent = deviceRole === 'master' ? '🏭 کارگاه (Master)' : '🏢 دفتر (Replica)';
+    rolePill.classList.toggle('master', deviceRole === 'master');
+  }
+
+  // تغییر پیام بَج فقط در حالت آفلاین + Replica
+  if(isReplica && syncState === 'offline'){
+    const badge = document.getElementById('syncBadge');
+    const text  = document.getElementById('syncText');
+    if(badge && text){
+      badge.className = 'sync-pill offline-locked';
+      text.textContent = '🔴 آفلاین (دفتر قفل شد)';
+    }
+  }
 }
 
 function storageRisk(){
@@ -617,6 +822,7 @@ function renderAll(){
   renderReport();
   renderHistory();
   renderBackupNote();
+  applyRoleRestrictions();  // ← اعمال قفل دکمه‌ها بعد از رندر
 }
 
 function renderBackupNote(){
@@ -633,7 +839,7 @@ function renderBackupNote(){
 
 /* ================== پشتیبان ================== */
 function backupJSON(){
-  return JSON.stringify({ app:'kavosh-beton-warehouse', version:3, exportedAt:new Date().toISOString(), data }, null, 2);
+  return JSON.stringify({ app:'kavosh-beton-warehouse', version:4, exportedAt:new Date().toISOString(), data }, null, 2);
 }
 
 function markBackup(){
@@ -668,7 +874,6 @@ async function shareBackup(){
       return;
     }catch(e){}
   }
-  // fallback: کپی متن پشتیبان
   if(navigator.clipboard && navigator.clipboard.writeText){
     try{ await navigator.clipboard.writeText(text); markBackup(); toast('متن پشتیبان کپی شد؛ در واتساپ بفرست', 'ok'); return; }catch(e){}
   }
@@ -677,6 +882,11 @@ async function shareBackup(){
 }
 
 function importBackup(ev){
+  if(!canModify()){
+    toast('شما در دفتر هستید و اینترنت قطع است.','err');
+    ev.target.value = '';
+    return;
+  }
   const file = ev.target.files && ev.target.files[0];
   ev.target.value = '';
   if(!file) return;
@@ -712,7 +922,7 @@ document.querySelectorAll('.tab').forEach(t=>{
   });
 });
 
-/* ================== مدال ================== */
+/* ================== مدال ثبت آمار ================== */
 function openModal(key){
   activeKey = key;
   const p = PRODUCTS.find(x=>x.key===key);
@@ -748,7 +958,12 @@ document.getElementById('qty').addEventListener('input', e=>{
   e.target.value = n ? fa(n) : '';
 });
 
+/* ================== ثبت تراکنش (V4 با صف آفلاین) ================== */
 function execute(type){
+  if(!canModify()){
+    toast('شما در دفتر هستید و اینترنت قطع است. امکان ثبت وجود ندارد.','err');
+    return;
+  }
   const qty = parseQty(document.getElementById('qty').value);
   if(!qty || qty <= 0){
     toast('لطفاً تعداد معتبر وارد کنید', 'err');
@@ -761,10 +976,19 @@ function execute(type){
     return;
   }
   const p = PRODUCTS.find(x=>x.key===activeKey);
+  const tx = { key:activeKey, type, qty, time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}) };
+
   if(type === 'prod'){ it.prod += qty; it.stock += qty; }
   else { it.exit += qty; it.stock -= qty; }
 
-  data.log.push({ key:activeKey, type, qty, time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}) });
+  data.log.push(tx);
+
+  // صف آفلاین: اگر آفلاین هستیم، تراکنش را برای پوشِ بعدی نگه می‌داریم
+  if(syncState !== 'online'){
+    offlineQueue.push(tx);
+    try{ localStorage.setItem(QUEUE_KEY, JSON.stringify(offlineQueue)); }catch(e){}
+  }
+
   save();
   renderAll();
   closeModal();
@@ -806,6 +1030,10 @@ function fallbackCopy(text){
 }
 
 function deleteLog(i){
+  if(!canModify()){
+    toast('شما در دفتر هستید و اینترنت قطع است.','err');
+    return;
+  }
   const l = data.log[i];
   if(!l) return;
   const p = PRODUCTS.find(x=>x.key===l.key);
@@ -819,6 +1047,10 @@ function deleteLog(i){
 }
 
 function resetToday(){
+  if(!canModify()){
+    toast('شما در دفتر هستید و اینترنت قطع است.','err');
+    return;
+  }
   if(!confirm('تولید و خروج امروز همه محصولات صفر شود؟ (موجودی انبار حفظ می‌شود)')) return;
   PRODUCTS.forEach(p=>{ data.items[p.key].prod = 0; data.items[p.key].exit = 0; });
   data.log = [];
@@ -827,9 +1059,13 @@ function resetToday(){
 }
 
 function clearHistory(){
+  if(!canModify()){
+    toast('شما در دفتر هستید و اینترنت قطع است.','err');
+    return;
+  }
   if(!data.log.length){ toast('تاریخچه خالی است','err'); return; }
   if(confirm('تاریخچه امروز پاک شود؟ (فقط لیست پاک می‌شود، موجودی و آمار تغییر نمی‌کند)')){
-    data.log = []; save(); renderHistory(); toast('تاریخچه پاک شد','ok');
+    data.log = []; save(); renderHistory(); applyRoleRestrictions(); toast('تاریخچه پاک شد','ok');
   }
 }
 
@@ -854,7 +1090,13 @@ window.addEventListener('online', () => {
   toast('اینترنت وصل شد، در حال همگام‌سازی...', 'ok');
   setSyncStatus('connecting');
   startSupabase();
-  if (typeof pushCloudState === 'function') pushCloudState();
+  if (typeof pushCloudState === 'function' && deviceRole === 'master' && (offlineQueue.length > 0 || pendingLocalChanges)) {
+    pushCloudState();
+  }
+});
+window.addEventListener('offline', () => {
+  setSyncStatus('offline');
+  toast('اینترنت قطع شد — ذخیره محلی فعال است', 'err');
 });
 </script>
 </body>
