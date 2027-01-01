@@ -9,20 +9,10 @@
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v3.3.0/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef2f7;
-  --card:#ffffff;
-  --ink:#0f172a;
-  --muted:#64748b;
-  --line:#e2e8f0;
-  --green:#10b981;
-  --green-d:#047857;
-  --red:#ef4444;
-  --red-d:#b91c1c;
-  --blue:#3b82f6;
-  --blue-d:#1d4ed8;
-  --amber:#f59e0b;
-  --shadow:0 10px 30px rgba(15,23,42,.08);
-  --radius:22px;
+  --bg:#eef2f7; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+  --line:#e2e8f0; --green:#10b981; --green-d:#047857;
+  --red:#ef4444; --red-d:#b91c1c; --blue:#3b82f6; --blue-d:#1d4ed8;
+  --amber:#f59e0b; --shadow:0 10px 30px rgba(15,23,42,.08); --radius:22px;
 }
 *{box-sizing:border-box;font-family:'Vazirmatn',sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -31,16 +21,14 @@ body{
     radial-gradient(900px 500px at 100% -10%, #dbeafe 0%, transparent 60%),
     radial-gradient(700px 400px at -10% 110%, #dcfce7 0%, transparent 55%),
     var(--bg);
-  min-height:100vh;
-  color:var(--ink);
-  display:flex;justify-content:center;
-  padding:16px 12px 32px;
+  min-height:100vh; color:var(--ink);
+  display:flex;justify-content:center; padding:16px 12px 32px;
 }
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select{font-family:inherit}
 .shell{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
 
-/* ===== Header ===== */
+/* Header */
 .hero{
   position:relative;overflow:hidden;
   background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 55%,#0e7490 100%);
@@ -78,18 +66,18 @@ input,select{font-family:inherit}
 .hstat.g b{color:#6ee7b7}
 .hstat.r b{color:#fca5a5}
 
-/* ===== Tabs ===== */
+/* Tabs */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
 .tab{padding:12px 6px;border-radius:13px;font-size:14.5px;font-weight:900;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;transition:.22s}
 .tab.active{background:linear-gradient(135deg,#0f172a,#1e40af);color:#fff;box-shadow:0 8px 18px rgba(30,64,175,.28)}
 .tab svg{width:16px;height:16px}
 
-/* ===== Panels ===== */
+/* Panels */
 .panel{display:none;flex-direction:column;gap:12px;animation:fade .25s ease}
 .panel.active{display:flex}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ===== Product cards ===== */
+/* Product cards */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pcard{
   position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
@@ -122,7 +110,7 @@ input,select{font-family:inherit}
 }
 .btn-add:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent2) 70%, #000)}
 
-/* ===== Report panel ===== */
+/* Report */
 .report-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
 .report-card h3{margin:0 0 12px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
 .rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:14.5px;font-weight:800}
@@ -130,9 +118,7 @@ input,select{font-family:inherit}
 .rrow .rname{display:flex;align-items:center;gap:8px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .rvals{display:flex;gap:10px;font-size:12px;font-weight:800}
-.rvals .g{color:var(--green)}
-.rvals .r{color:var(--red)}
-.rvals .s{color:var(--ink)}
+.rvals .g{color:var(--green)} .rvals .r{color:var(--red)} .rvals .s{color:var(--ink)}
 .btn-primary{
   width:100%;padding:16px;border-radius:16px;font-size:16px;font-weight:900;color:#fff;
   background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 7px 0 #047857;
@@ -146,30 +132,27 @@ input,select{font-family:inherit}
 .btn-ghost:active{transform:scale(.99)}
 .btn-danger-soft{color:#b91c1c;border-color:#fecaca;background:#fff5f5}
 
-/* ===== History ===== */
+/* History */
 .hist-list{display:flex;flex-direction:column;gap:8px}
 .hitem{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 12px;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+.hitem.is-pending{border-style:dashed;opacity:.92}
 .hicon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:900;flex:0 0 auto}
 .hicon.p{background:#dcfce7;color:#047857}
 .hicon.e{background:#fee2e2;color:#b91c1c}
 .hinfo{flex:1;min-width:0}
 .hinfo b{display:block;font-size:14px;font-weight:900}
 .hinfo span{font-size:11.5px;color:var(--muted);font-weight:700}
+.pending-badge{display:inline-block;padding:1px 6px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:9.5px;font-weight:800;vertical-align:middle;margin-right:4px}
 .hqty{font-size:16px;font-weight:900}
-.hqty.p{color:var(--green)}
-.hqty.e{color:var(--red)}
+.hqty.p{color:var(--green)} .hqty.e{color:var(--red)}
 .hdel{width:30px;height:30px;border-radius:9px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:14px;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
 .empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:13px;font-weight:700;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
 .empty .big{font-size:34px;display:block;margin-bottom:8px;opacity:.7}
 
-/* ===== Modal ===== */
+/* Modal */
 .overlay{position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(6px);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:12px}
 .overlay.open{display:flex;animation:fade .2s ease}
-.sheet{
-  width:100%;max-width:520px;background:#fff;border-radius:26px;padding:18px 18px 20px;
-  box-shadow:0 -10px 50px rgba(0,0,0,.35);animation:up .28s cubic-bezier(.22,1,.36,1);
-  max-height:92vh;overflow:auto;
-}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:26px;padding:18px 18px 20px;box-shadow:0 -10px 50px rgba(0,0,0,.35);animation:up .28s cubic-bezier(.22,1,.36,1);max-height:92vh;overflow:auto}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .sheet-title{display:flex;align-items:center;gap:10px}
@@ -179,12 +162,11 @@ input,select{font-family:inherit}
 .sheet-title p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-weight:800}
 .x{width:36px;height:36px;border-radius:12px;background:#f1f5f9;color:#64748b;font-size:18px;font-weight:900;display:grid;place-items:center}
 .qty-wrap{position:relative;margin-bottom:12px}
-.qty-input{
-  width:100%;padding:16px 14px;border:2px solid var(--line);background:#f8fafc;border-radius:16px;
-  font-size:28px;font-weight:900;text-align:center;color:var(--ink);outline:none;transition:.2s;
-}
+.qty-input{width:100%;padding:16px 14px;border:2px solid var(--line);background:#f8fafc;border-radius:16px;font-size:28px;font-weight:900;text-align:center;color:var(--ink);outline:none;transition:.2s}
 .qty-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
 .qty-input::placeholder{font-size:15px;font-weight:700;color:#94a3b8}
+.note-input{width:100%;padding:12px 14px;border:1.5px solid var(--line);background:#f8fafc;border-radius:13px;font-size:14px;font-weight:700;text-align:right;color:var(--ink);outline:none;margin-bottom:12px;transition:.2s}
+.note-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
 .quick button{padding:9px 4px;border-radius:11px;background:#f1f5f9;border:1px solid var(--line);font-size:12px;font-weight:900;color:#334155}
 .quick button:active{background:#e2e8f0}
@@ -195,13 +177,8 @@ input,select{font-family:inherit}
 .btn-prod:active,.btn-exit:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 .btn-cancel{padding:13px;border-radius:13px;background:#f1f5f9;color:#64748b;font-size:14px;font-weight:800}
 
-/* ===== Toast ===== */
-.toast{
-  position:fixed;top:16px;left:50%;transform:translate(-50%,-120%);
-  background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:800;
-  box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:200;display:flex;align-items:center;gap:8px;
-  transition:transform .3s cubic-bezier(.22,1,.36,1);white-space:nowrap;
-}
+/* Toast */
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-120%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:200;display:flex;align-items:center;gap:8px;transition:transform .3s cubic-bezier(.22,1,.36,1);white-space:nowrap}
 .toast.show{transform:translate(-50%,0)}
 .toast.ok{background:linear-gradient(135deg,#059669,#10b981)}
 .toast.err{background:linear-gradient(135deg,#b91c1c,#ef4444)}
@@ -209,18 +186,10 @@ input,select{font-family:inherit}
 .backup-note{margin-top:14px;padding:11px 13px;border-radius:13px;background:#f8fafc;border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--muted);text-align:center}
 .backup-note.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}
 .footer-note{text-align:center;font-size:10.5px;color:#94a3b8;font-weight:700;padding:4px 0 8px}
-@media (max-width:360px){
-  .cards{grid-template-columns:1fr}
-  .hero-stats{grid-template-columns:repeat(3,1fr)}
-}
+@media (max-width:360px){.cards{grid-template-columns:1fr}}
 
-/* ===== Sync indicator ===== */
-.sync-pill{
-  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
-  padding:6px 11px;border-radius:999px;font-size:11px;font-weight:800;
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
-  color:#e2e8f0;backdrop-filter:blur(6px);white-space:nowrap;
-}
+/* Sync */
+.sync-pill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#e2e8f0;backdrop-filter:blur(6px);white-space:nowrap}
 .sync-pill .sd{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
 .sync-pill.online .sd{background:#34d399;box-shadow:0 0 8px #34d399}
 .sync-pill.connecting .sd{background:#fbbf24;animation:pulse 1.2s infinite}
@@ -229,54 +198,20 @@ input,select{font-family:inherit}
 .sync-pill.offline-locked{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.4);color:#fecaca}
 .sync-pill.offline-locked .sd{background:#f87171}
 .sync-hero{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.role-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#cbd5e1}
+.role-pill.master{background:rgba(16,185,129,.22);border-color:rgba(52,211,153,.4);color:#a7f3d0}
 
-.role-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:4px 10px;border-radius:999px;
-  font-size:10.5px;font-weight:800;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
-  color:#cbd5e1;
-}
-.role-pill.master{
-  background:rgba(16,185,129,.22);border-color:rgba(52,211,153,.4);
-  color:#a7f3d0;
-}
+/* Disabled buttons */
+.disabled-action{opacity:0.45 !important;pointer-events:none !important;filter:grayscale(1) !important;cursor:not-allowed}
 
-/* ===== V4: قفل دکمه‌ها و مودال تنظیمات ===== */
-.disabled-action{
-  opacity:0.45 !important;
-  pointer-events:none !important;
-  filter:grayscale(1) !important;
-  cursor:not-allowed;
-}
-
-.settings-modal{
-  position:fixed;inset:0;z-index:9999;
-  background:rgba(15,23,42,.72);backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;
-  padding:16px;
-}
+/* Settings modal */
+.settings-modal{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
 .settings-modal.open{display:flex;animation:fade .2s ease}
-.settings-content{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:22px;padding:22px;width:100%;max-width:340px;
-  box-shadow:0 20px 50px rgba(0,0,0,.4);
-  text-align:center;
-}
+.settings-content{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;width:100%;max-width:340px;box-shadow:0 20px 50px rgba(0,0,0,.4);text-align:center}
 .settings-content h3{margin:0 0 6px;font-size:18px;font-weight:900}
 .settings-content p{margin:0 0 15px;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.8}
-.settings-content input,.settings-content select{
-  width:100%;padding:12px;margin-bottom:10px;
-  border:1.5px solid var(--line);border-radius:12px;
-  font-family:inherit;font-size:14px;font-weight:800;text-align:center;
-  background:#f8fafc;color:var(--ink);outline:none;
-  -webkit-appearance:none;appearance:none;
-  transition:.2s;
-}
-.settings-content input:focus,.settings-content select:focus{
-  border-color:var(--blue);background:#fff;
-  box-shadow:0 0 0 4px rgba(59,130,246,.12);
-}
+.settings-content input,.settings-content select{width:100%;padding:12px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;font-weight:800;text-align:center;background:#f8fafc;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:.2s}
+.settings-content input:focus,.settings-content select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
 .settings-btns{display:flex;gap:10px;margin-top:6px}
 .settings-btns button{flex:1;padding:12px;border-radius:12px;font-size:13px;font-weight:900;transition:.15s}
 .settings-btns .ok{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 0 #047857}
@@ -287,6 +222,10 @@ input,select{font-family:inherit}
 .sync-settings input{width:100%;padding:9px 10px;margin-top:6px;border:1.5px solid var(--line);border-radius:11px;font-size:12px;font-weight:700;background:#fff;color:var(--ink);outline:none}
 .sync-settings input:focus{border-color:var(--blue)}
 .sync-settings .btn-sync{margin-top:8px;padding:9px;border-radius:11px;background:#0f172a;color:#fff;font-size:12.5px;font-weight:900;width:100%}
+
+/* Master banner */
+.master-banner{display:none;text-align:center;padding:8px 12px;border-radius:13px;font-size:12px;font-weight:800;background:#e0f2f1;color:#00695c;border:1px solid #b2dfdb}
+.warn-banner{display:none;text-align:center;padding:9px 12px;border-radius:13px;font-size:12px;font-weight:800;background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -300,7 +239,7 @@ input,select{font-family:inherit}
         <div class="logo">🧱</div>
         <div>
           <h1>انبار کاوش بتن</h1>
-          <p>مدیریت تولید و خروجی کارگاه • نسخه ۴</p>
+          <p>مدیریت تولید و خروجی کارگاه • نسخه ۵</p>
         </div>
       </div>
       <div class="sync-hero">
@@ -318,6 +257,12 @@ input,select{font-family:inherit}
       <div class="hstat r"><b id="sumExit">۰</b><span>خروج امروز</span></div>
     </div>
   </header>
+
+  <!-- Banners -->
+  <div class="master-banner" id="masterStatusBanner">
+    آخرین حضور کارگاه: <span id="masterLastSeen">در حال بررسی...</span>
+  </div>
+  <div class="warn-banner" id="setupWarning"></div>
 
   <!-- TABS -->
   <nav class="tabs">
@@ -339,12 +284,12 @@ input,select{font-family:inherit}
     </button>
   </nav>
 
-  <!-- STOCK PANEL -->
+  <!-- STOCK -->
   <section class="panel active" id="panel-stock">
     <div class="cards" id="cards"></div>
   </section>
 
-  <!-- REPORT PANEL -->
+  <!-- REPORT -->
   <section class="panel" id="panel-report">
     <div class="report-card">
       <h3>📋 خلاصه گزارش امروز</h3>
@@ -354,17 +299,15 @@ input,select{font-family:inherit}
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>
       ارسال گزارش امروز به دفتر
     </button>
-    <button class="btn-ghost" onclick="copyReport()">
-      📄 کپی متن گزارش
-    </button>
+    <button class="btn-ghost" onclick="copyReport()">📄 کپی متن گزارش</button>
   </section>
 
-  <!-- BACKUP PANEL -->
+  <!-- BACKUP -->
   <section class="panel" id="panel-backup">
     <div class="report-card">
       <h3>💾 پشتیبان‌گیری و بازیابی</h3>
       <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.9">
-        با گرفتن فایل پشتیبان، اطلاعات انبار در یک فایل ذخیره می‌شود؛ اگر دیتای مرورگر پاک شد یا گوشی عوض شد، با همان فایل همه‌چیز را برمی‌گردانی.
+        فایل پشتیبان شامل محصولات، همه تراکنش‌های موجود و صف آفلاین است. اگر دیتابیس دستکاری شد، با فایل پشتیبان قابل بازیابی است.
       </p>
       <div style="display:flex;flex-direction:column;gap:10px">
         <button class="btn-primary" onclick="exportBackup()">⬇️ دریافت فایل پشتیبان</button>
@@ -375,7 +318,7 @@ input,select{font-family:inherit}
       <div class="backup-note" id="backupNote"></div>
       <div class="sync-settings">
         <b>☁️ همگام‌سازی ابری (Supabase)</b>
-        <div style="margin-top:6px;line-height:1.8">با تنظیم آدرس و کلید Supabase، اطلاعات به‌صورت خودکار روی همه دستگاه‌ها همگام می‌شود.</div>
+        <div style="margin-top:6px;line-height:1.8">آدرس و کلید Supabase از این بخش قابل تغییر است.</div>
         <label>Supabase URL</label>
         <input id="syncUrl" type="text" placeholder="https://xxx.supabase.co">
         <label>Anon / Publishable Key</label>
@@ -385,17 +328,16 @@ input,select{font-family:inherit}
     </div>
   </section>
 
-  <!-- HISTORY PANEL -->
+  <!-- HISTORY -->
   <section class="panel" id="panel-history">
     <div class="hist-list" id="histList"></div>
-    <button class="btn-ghost btn-danger-soft" onclick="resetToday()">♻️ صفر کردن تولید و خروج امروز</button>
-    <button class="btn-ghost btn-danger-soft" onclick="clearHistory()">🗑 پاک کردن لیست تاریخچه</button>
+    <button class="btn-ghost btn-danger-soft" onclick="resetToday()">♻️ حذف تراکنش‌های امروز (بازگشت موجودی)</button>
   </section>
 
-  <div class="footer-note">گروه تولیدی کاوش بتن • نسخه ۴ (Master/Replica)</div>
+  <div class="footer-note">گروه تولیدی کاوش بتن • نسخه ۵ (جداول رابطه‌ای)</div>
 </div>
 
-<!-- MODAL ثبت آمار -->
+<!-- MODAL -->
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
   <div class="sheet">
     <div class="sheet-head">
@@ -408,7 +350,6 @@ input,select{font-family:inherit}
       </div>
       <button class="x" onclick="closeModal()">✕</button>
     </div>
-
     <div class="qty-wrap">
       <input type="text" id="qty" class="qty-input" inputmode="numeric" autocomplete="off" placeholder="تعداد را وارد کنید">
     </div>
@@ -418,7 +359,7 @@ input,select{font-family:inherit}
       <button onclick="addQty(100)">+۱۰۰</button>
       <button onclick="setQty(0)">پاک</button>
     </div>
-
+    <input type="text" id="note" class="note-input" placeholder="توضیحات (اختیاری)" maxlength="100">
     <div class="actions">
       <button class="btn-prod" onclick="execute('prod')">➕ ثبت به عنوان تولید</button>
       <button class="btn-exit" onclick="execute('exit')">➖ ثبت به عنوان خروج</button>
@@ -427,7 +368,7 @@ input,select{font-family:inherit}
   </div>
 </div>
 
-<!-- MODAL تنظیمات نقش دستگاه (V4) -->
+<!-- SETTINGS MODAL -->
 <div class="settings-modal" id="roleModal" onclick="if(event.target===this)closeRoleSettings()">
   <div class="settings-content">
     <h3>⚙️ تنظیمات دستگاه</h3>
@@ -448,23 +389,15 @@ input,select{font-family:inherit}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================== داده‌ها ================== */
-const STORAGE_KEY = "kavosh_v3_db";
-const OLD_KEY = "kavosh_v2_db";
+/* ================== Constants ================== */
+const SUPABASE_URL = 'https://wmobmubxmarnflhisqso.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Q0ZTCkaeazyTGUupkteFlA__xt_vDO8';
+const SYNC_CONFIG_KEY = 'kavosh_v3_supabase_config';
+const ROLE_KEY = 'kavosh_v4_role';
+const CACHE_KEY = 'kavosh_v5_cache';
+const ROLE_PASSWORD = '1405';
 
-/* ================== Master-Replica (V4) ================== */
-const ROLE_KEY     = "kavosh_v4_role";
-const PENDING_KEY  = "kavosh_v4_pending";
-const QUEUE_KEY    = "kavosh_v4_queue";
-let deviceRole        = localStorage.getItem(ROLE_KEY) || "replica"; // پیش‌فرض: دفتر (محدود)
-let offlineQueue      = [];
-let pendingLocalChanges = localStorage.getItem(PENDING_KEY) === '1';
-let syncState         = 'connecting'; // 'online' | 'connecting' | 'offline'
-try {
-  const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
-  if (Array.isArray(q)) offlineQueue = q;
-} catch(e) { offlineQueue = []; }
-
+/* ================== Products ================== */
 const SVG_BLOCK = (body, edge, hole) => `
 <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -492,259 +425,137 @@ const PRODUCTS = [
   { key:"s15",    name:"سبک ۱۵",   sub:"دیوار ۱۵ سانتی", accent:"#10b981", accent2:"#047857", img:SVG_BLOCK("#6ee7b7","#047857","#064e3b") },
   { key:"saghfi", name:"سقفی",     sub:"سقف تیرچه‌بلوک", accent:"#8b5cf6", accent2:"#6d28d9", img:SVG_BLOCK("#c4b5fd","#6d28d9","#4c1d95") }
 ];
+const PRODUCT_KEYS = PRODUCTS.map(p => p.key);
 
+/* ================== Helpers ================== */
 const fa = n => Number(n||0).toLocaleString('fa-IR');
 const faDate = () => new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-
-let data = { date:"", items:{}, log:[] };
-let activeKey = null;
-
-function todayKey(){
+const todayKey = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+const localDateKey = (d) => {
+  const dt = d instanceof Date ? d : new Date(d);
+  if (isNaN(dt)) return '';
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+};
+const formatTime = (iso) => {
+  try { return new Date(iso).toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit'}); }
+  catch { return ''; }
+};
+const escapeHtml = (s) => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function uuid() {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    try { return crypto.randomUUID(); } catch(e) {}
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
 }
 
-function freshItems(){
-  const o = {};
-  PRODUCTS.forEach(p => o[p.key] = { stock:0, prod:0, exit:0 });
-  return o;
-}
+/* ================== State ================== */
+let deviceRole = localStorage.getItem(ROLE_KEY) || 'replica';
+let serverProducts = [];      // rows from products table
+let serverLogs = [];          // all rows from inventory_logs
+let pendingQueue = [];        // tx not yet pushed to server
+let masterLastSeen = null;
+let data = { date:'', items:{}, log:[] };
 
-const SUPABASE_URL = 'https://wmobmubxmarnflhisqso.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Q0ZTCkaeazyTGUupkteFlA__xt_vDO8';
-const SYNC_CONFIG_KEY = 'kavosh_v3_supabase_config';
 let supabaseClient = null;
-let cloudReady = false;
+let syncState = 'connecting';
 let applyingRemote = false;
+let realtimeChannel = null;
+let presenceTimer = null;
+let refetchTimer = null;
+let flushing = false;
+let activeKey = null;
 
-function setSyncStatus(status){
-  syncState = status;
-  const badge=document.getElementById('syncBadge'), text=document.getElementById('syncText');
-  if(!badge||!text) return;
-  badge.className='sync-pill '+status;
-  text.textContent = status==='online'
-    ? '🟢 آنلاین و متصل به پایگاه ابری'
-    : status==='connecting'
-      ? '🟡 در حال اتصال...'
-      : '🔴 آفلاین (ذخیره محلی)';
-
-  // اگر دستگاه Master است و صف آفلاین دارد، به‌محض اتصال پوش کن
-  if (status === 'online' && offlineQueue.length > 0 && deviceRole === 'master'){
-    pushCloudState();
-  }
-  applyRoleRestrictions();
+/* ================== Cache ================== */
+function saveCache() {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      logs: serverLogs,
+      products: serverProducts,
+      pending: pendingQueue,
+      cachedAt: Date.now()
+    }));
+  } catch(e) {}
+}
+function loadCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+    if (Array.isArray(c.logs))     serverLogs = c.logs;
+    if (Array.isArray(c.products)) serverProducts = c.products;
+    if (Array.isArray(c.pending))  pendingQueue = c.pending;
+  } catch(e) {}
 }
 
-function savedSyncConfig(){
-  try{return JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY)||'null')||{};}catch(e){return {};}
-}
-function startSupabase(){
-  if(!window.supabase || !window.supabase.createClient){setSyncStatus('offline');return;}
-  const saved=savedSyncConfig();
-  const url=(saved.url||SUPABASE_URL).trim();
-  const key=(saved.key||SUPABASE_KEY).trim();
-  if(!url || !key){setSyncStatus('offline');return;}
-  try{
-    supabaseClient=window.supabase.createClient(url,key);
-    cloudReady=true;
-    setSyncStatus('connecting');
-    subscribeRealtime();
-    fetchCloudState();
-  }catch(e){cloudReady=false;setSyncStatus('offline');}
-}
-function subscribeRealtime(){
-  if(!supabaseClient) return;
-  supabaseClient.channel('public:app_state')
-    .on('postgres_changes',{event:'*',schema:'public',table:'app_state'},payload=>{
-      if(payload.new && payload.new.data){
-        applyingRemote=true;
-        data=normalizeData(payload.new.data);
-        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
-        renderAll();
-        applyingRemote=false;
-        setSyncStatus('online');
-        toast('اطلاعات از سرور همگام شد 🔄','ok');
-      }
-    }).subscribe(status=>{
-      if(status==='SUBSCRIBED') setSyncStatus('online');
-      else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED') setSyncStatus('offline');
-      else setSyncStatus('connecting');
-    });
-}
-async function fetchCloudState(){
-  if(!supabaseClient) return;
-  // اگر این دستگاه Master است و تغییرات آفلاینِ ارسال‌نشده دارد → ابتدا پوش کن
-  if(deviceRole === 'master' && (offlineQueue.length > 0 || pendingLocalChanges)){
-    await pushCloudState();
-    setSyncStatus('online');
-    return;
-  }
-  try{
-    const {data:row,error}=await supabaseClient.from('app_state').select('data').eq('id','main').maybeSingle();
-    if(error) throw error;
-    if(row && row.data){
-      applyingRemote=true;
-      data=normalizeData(row.data);
-      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
-      renderAll();
-      applyingRemote=false;
-    }else{
-      // Empty cloud: seed from the offline-first local state.
-      await pushCloudState();
+/* ================== Compute data ================== */
+function recomputeData() {
+  const items = {};
+  PRODUCT_KEYS.forEach(k => items[k] = { stock: 0, prod: 0, exit: 0 });
+
+  // initial stock
+  serverProducts.forEach(p => {
+    if (items[p.id]) items[p.id].stock += Number(p.initial_stock) || 0;
+  });
+
+  // merge server + pending (dedupe by id)
+  const allLogs = [...serverLogs, ...pendingQueue];
+  const seen = new Set();
+  const unique = [];
+  allLogs.forEach(l => {
+    if (l.id && seen.has(l.id)) return;
+    if (l.id) seen.add(l.id);
+    unique.push(l);
+  });
+
+  const todayStr = todayKey();
+
+  unique.forEach(l => {
+    const k = l.product_id;
+    if (!items[k]) return;
+    const qty = Number(l.quantity) || 0;
+    if (l.type === 'production' || l.type === 'adjustment') items[k].stock += qty;
+    else if (l.type === 'dispatch' || l.type === 'waste') items[k].stock -= qty;
+
+    const logDateStr = localDateKey(l.occurred_at || l.time);
+    if (logDateStr === todayStr) {
+      if (l.type === 'production') items[k].prod += qty;
+      else if (l.type === 'dispatch' || l.type === 'waste') items[k].exit += qty;
     }
-    setSyncStatus('online');
-  }catch(e){applyingRemote=false;setSyncStatus('offline');}
-}
-async function pushCloudState(){
-  if(!supabaseClient || applyingRemote) return;
-  try{
-    const {error}=await supabaseClient.from('app_state').upsert({id:'main',data:data,updated_at:new Date().toISOString()});
-    if(error) throw error;
-    // پاک کردن صف آفلاین و پرچم تغییرات محلی پس از موفقیت
-    offlineQueue = [];
-    pendingLocalChanges = false;
-    try{ localStorage.setItem(QUEUE_KEY, "[]"); }catch(e){}
-    try{ localStorage.setItem(PENDING_KEY, '0'); }catch(e){}
-    setSyncStatus('online');
-  }catch(e){setSyncStatus('offline');}
-}
-function normalizeData(saved){
-  if(!saved || !saved.items) saved={date:todayKey(),items:freshItems(),log:[]};
-  PRODUCTS.forEach(p=>{const it=saved.items[p.key]||{};saved.items[p.key]={stock:Number(it.stock)||0,prod:Number(it.prod)||0,exit:Number(it.exit)||0};});
-  if(!Array.isArray(saved.log)) saved.log=[];
-  if(!saved.lastBackup) saved.lastBackup='';
-  return saved;
-}
-async function load(){
-  let saved=null;
-  try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){}
-  if(!saved){
-    try{
-      const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
-      if(old&&old.items){saved={date:todayKey(),items:{},log:[]};PRODUCTS.forEach(p=>{const oi=old.items[p.key]||{};saved.items[p.key]={stock:Number(oi.stock)||0,prod:0,exit:0};});}
-    }catch(e){}
-  }
-  data=normalizeData(saved);
-  if(data.date!==todayKey()){
-    data.date=todayKey();PRODUCTS.forEach(p=>{data.items[p.key].prod=0;data.items[p.key].exit=0;});data.log=[];
-    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
-  }
-  setSyncStatus('connecting');
-  startSupabase();
-}
-function save(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
-  if(syncState === 'online' && !applyingRemote){
-    pushCloudState();
-  } else if (!applyingRemote){
-    // تغییرات آفلاین (Master): علامت‌گذاری برای پوش بعدی
-    pendingLocalChanges = true;
-    try{ localStorage.setItem(PENDING_KEY, '1'); }catch(e){}
-  }
-}
-function applySyncConfig(){
-  const url=(document.getElementById('syncUrl').value||SUPABASE_URL).trim();
-  const key=document.getElementById('syncKey').value.trim();
-  if(!url||!key){toast('آدرس و کلید Supabase را وارد کنید','err');return;}
-  try{localStorage.setItem(SYNC_CONFIG_KEY,JSON.stringify({url,key}));}catch(e){}
-  cloudReady=false;supabaseClient=null;
-  setSyncStatus('connecting');startSupabase();
-  toast('تنظیمات اتصال ذخیره شد','ok');
+  });
+
+  // visible log = today's logs + any pending
+  const visible = unique.filter(l => {
+    if (l._pending) return true;
+    return localDateKey(l.occurred_at || l.time) === todayStr;
+  });
+  visible.sort((a,b) => {
+    const ta = new Date(a.occurred_at || a.time || 0).getTime();
+    const tb = new Date(b.occurred_at || b.time || 0).getTime();
+    return tb - ta;
+  });
+
+  data.items = items;
+  data.date = todayStr;
+  data.log = visible.map(l => ({
+    id: l.id,
+    key: l.product_id,
+    type: l.type === 'production' ? 'prod' : 'exit',
+    qty: Number(l.quantity) || 0,
+    time: formatTime(l.occurred_at || l.time),
+    note: l.note || '',
+    pending: !!l._pending
+  }));
 }
 
-/* ================== Master-Replica: تنظیمات نقش ================== */
-function openRoleSettings(){
-  document.getElementById('roleModal').classList.add('open');
-  document.getElementById('rolePassword').value = '';
-  document.getElementById('rolePassword').style.display = 'block';
-  document.getElementById('checkPassBtn').style.display = 'block';
-  document.getElementById('roleSelect').style.display = 'none';
-  document.getElementById('saveRoleBtn').style.display = 'none';
-  setTimeout(()=>document.getElementById('rolePassword').focus(), 100);
-}
-function closeRoleSettings(){
-  document.getElementById('roleModal').classList.remove('open');
-}
-function checkRolePassword(){
-  if(document.getElementById('rolePassword').value === '1405'){
-    document.getElementById('rolePassword').style.display = 'none';
-    document.getElementById('checkPassBtn').style.display = 'none';
-    document.getElementById('roleSelect').style.display = 'block';
-    document.getElementById('saveRoleBtn').style.display = 'block';
-    document.getElementById('roleSelect').value = deviceRole;
-  } else {
-    toast('رمز عبور اشتباه است!','err');
-  }
-}
-function saveRole(){
-  const oldRole = deviceRole;
-  deviceRole = document.getElementById('roleSelect').value;
-  localStorage.setItem(ROLE_KEY, deviceRole);
-  closeRoleSettings();
-  toast(`نقش دستگاه به ${deviceRole === 'master' ? 'کارگاه' : 'دفتر'} تغییر یافت`,'ok');
-  // اگر نقش به Master تغییر کرد و آنلاین هستیم، دیتا را با سرور همگام کن
-  if(deviceRole === 'master' && oldRole !== 'master' && syncState === 'online'){
-    fetchCloudState();
-  }
-  applyRoleRestrictions();
-}
-
-function canModify(){
-  return !(deviceRole === 'replica' && syncState !== 'online');
-}
-
-function applyRoleRestrictions(){
-  const isOnline  = (syncState === 'online');
-  const isReplica = (deviceRole === 'replica');
-  const shouldDisable = (isReplica && !isOnline);
-
-  // دکمه‌های ثبت آمار روی کارت‌ها
-  document.querySelectorAll('.btn-add').forEach(btn =>
-    btn.classList.toggle('disabled-action', shouldDisable)
-  );
-  // دکمه‌های ثبت تولید/خروج در مودال
-  document.querySelectorAll('.btn-prod, .btn-exit').forEach(btn =>
-    btn.classList.toggle('disabled-action', shouldDisable)
-  );
-  // دکمه‌های حذف در تاریخچه
-  document.querySelectorAll('.hdel').forEach(btn =>
-    btn.classList.toggle('disabled-action', shouldDisable)
-  );
-  // دکمه‌های بازنشانی در تاریخچه
-  document.querySelectorAll('#panel-history .btn-danger-soft').forEach(btn =>
-    btn.classList.toggle('disabled-action', shouldDisable)
-  );
-
-  // به‌روزرسانی نقش‌پیل
-  const rolePill = document.getElementById('rolePill');
-  if(rolePill){
-    rolePill.textContent = deviceRole === 'master' ? '🏭 کارگاه (Master)' : '🏢 دفتر (Replica)';
-    rolePill.classList.toggle('master', deviceRole === 'master');
-  }
-
-  // تغییر پیام بَج فقط در حالت آفلاین + Replica
-  if(isReplica && syncState === 'offline'){
-    const badge = document.getElementById('syncBadge');
-    const text  = document.getElementById('syncText');
-    if(badge && text){
-      badge.className = 'sync-pill offline-locked';
-      text.textContent = '🔴 آفلاین (دفتر قفل شد)';
-    }
-  }
-}
-
-function storageRisk(){
-  try{
-    const k='__kt'; localStorage.setItem(k,'1'); localStorage.removeItem(k);
-    return false;
-  }catch(e){ return true; }
-}
-
-/* ================== رندر ================== */
-function renderCards(){
+/* ================== Rendering ================== */
+function renderCards() {
   const wrap = document.getElementById('cards');
-  wrap.innerHTML = PRODUCTS.map(p=>{
-    const it = data.items[p.key];
+  wrap.innerHTML = PRODUCTS.map(p => {
+    const it = data.items[p.key] || { stock:0, prod:0, exit:0 };
     const cls = it.stock <= 0 ? 'zero' : (it.stock < 50 ? 'low' : '');
     return `
     <article class="pcard" style="--accent:${p.accent};--accent2:${p.accent2}">
@@ -768,18 +579,21 @@ function renderCards(){
   }).join('');
 }
 
-function renderSummary(){
+function renderSummary() {
   let s=0, pr=0, ex=0;
-  PRODUCTS.forEach(p=>{ const it=data.items[p.key]; s+=it.stock; pr+=it.prod; ex+=it.exit; });
+  PRODUCTS.forEach(p => {
+    const it = data.items[p.key] || { stock:0, prod:0, exit:0 };
+    s += it.stock; pr += it.prod; ex += it.exit;
+  });
   document.getElementById('sumStock').textContent = fa(s);
   document.getElementById('sumProd').textContent = fa(pr);
   document.getElementById('sumExit').textContent = fa(ex);
   document.getElementById('todayDate').textContent = faDate();
 }
 
-function renderReport(){
-  document.getElementById('reportRows').innerHTML = PRODUCTS.map(p=>{
-    const it = data.items[p.key];
+function renderReport() {
+  document.getElementById('reportRows').innerHTML = PRODUCTS.map(p => {
+    const it = data.items[p.key] || { stock:0, prod:0, exit:0 };
     return `<div class="rrow" style="--accent:${p.accent}">
       <div class="rname"><span class="dot"></span>${p.name}</div>
       <div class="rvals">
@@ -791,20 +605,21 @@ function renderReport(){
   }).join('');
 }
 
-function renderHistory(){
+function renderHistory() {
   const el = document.getElementById('histList');
-  if(!data.log.length){
+  if (!data.log.length) {
     el.innerHTML = `<div class="empty"><span class="big">📭</span>هنوز حرکتی امروز ثبت نشده است</div>`;
     return;
   }
-  el.innerHTML = data.log.map((l,i)=>({l,i})).reverse().map(({l,i})=>{
-    const p = PRODUCTS.find(x=>x.key===l.key) || {name:l.key, icon:'🧱'};
-    const isP = l.type==='prod';
-    return `<div class="hitem">
+  el.innerHTML = data.log.map((l,i) => {
+    const p = PRODUCTS.find(x => x.key === l.key) || { name: l.key };
+    const isP = l.type === 'prod';
+    const pendingTag = l.pending ? `<span class="pending-badge">⏳ در صف</span>` : '';
+    return `<div class="hitem${l.pending ? ' is-pending' : ''}">
       <div class="hicon ${isP?'p':'e'}">${isP?'+':'−'}</div>
       <div class="hinfo">
-        <b>${p.name}</b>
-        <span>${isP?'تولید':'خروج'} • ${l.time}</span>
+        <b>${pendingTag}${p.name}</b>
+        <span>${isP?'تولید':'خروج'} • ${l.time}${l.note ? ' • ' + escapeHtml(l.note) : ''}</span>
       </div>
       <div class="hqty ${isP?'p':'e'}">${isP?'+':'−'} ${fa(l.qty)}</div>
       <button class="hdel" onclick="deleteLog(${i})" title="حذف این مورد">✕</button>
@@ -812,291 +627,614 @@ function renderHistory(){
   }).join('');
 }
 
-function renderAll(){
-  const cfg=savedSyncConfig();
-  const urlEl=document.getElementById('syncUrl'), keyEl=document.getElementById('syncKey');
-  if(urlEl && !urlEl.value) urlEl.value=cfg.url||SUPABASE_URL;
-  if(keyEl && !keyEl.value) keyEl.value=cfg.key||SUPABASE_KEY;
+function renderBackupNote() {
+  const el = document.getElementById('backupNote');
+  if (!el) return;
+  const last = localStorage.getItem('kavosh_v5_lastBackup');
+  if (!last) {
+    el.className = 'backup-note warn';
+    el.textContent = '⚠️ هنوز پشتیبان نگرفته‌ای';
+  } else {
+    el.className = 'backup-note';
+    el.textContent = '✅ آخرین پشتیبان‌گیری: ' + last;
+  }
+}
+
+function renderRolePill() {
+  const el = document.getElementById('rolePill');
+  if (!el) return;
+  el.textContent = deviceRole === 'master' ? '🏭 کارگاه (Master)' : '🏢 دفتر (Replica)';
+  el.classList.toggle('master', deviceRole === 'master');
+}
+
+function renderMasterBanner() {
+  const banner = document.getElementById('masterStatusBanner');
+  const span = document.getElementById('masterLastSeen');
+  if (!banner || !span) return;
+  if (deviceRole === 'master') { banner.style.display = 'none'; return; }
+  banner.style.display = 'block';
+  if (!masterLastSeen) {
+    banner.style.background = '#fff3e0';
+    banner.style.color = '#e65100';
+    span.textContent = 'هنوز وضعیتی ثبت نشده';
+    return;
+  }
+  const diffMin = Math.floor((Date.now() - new Date(masterLastSeen).getTime()) / 60000);
+  if (diffMin < 5) {
+    banner.style.background = '#e8f5e9';
+    banner.style.color = '#2e7d32';
+    span.textContent = '🟢 آنلاین (کمتر از ۵ دقیقه پیش)';
+  } else if (diffMin < 60) {
+    banner.style.background = '#fff3e0';
+    banner.style.color = '#e65100';
+    span.textContent = `🟡 ${diffMin} دقیقه پیش`;
+  } else {
+    banner.style.background = '#ffebee';
+    banner.style.color = '#c62828';
+    span.textContent = `🔴 ${Math.floor(diffMin/60)} ساعت پیش`;
+  }
+}
+
+function renderSetupWarning() {
+  const el = document.getElementById('setupWarning');
+  if (!el) return;
+  if (syncState === 'offline') { el.style.display = 'none'; return; }
+  const missing = PRODUCT_KEYS.filter(k => !serverProducts.find(p => p.id === k));
+  if (missing.length > 0) {
+    el.style.display = 'block';
+    el.textContent = '⚠️ جدول products ناقص است — SQL راه‌اندازی را دوباره اجرا کنید.';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function renderAll() {
+  const cfg = savedSyncConfig();
+  const urlEl = document.getElementById('syncUrl');
+  const keyEl = document.getElementById('syncKey');
+  if (urlEl && !urlEl.value) urlEl.value = cfg.url || SUPABASE_URL;
+  if (keyEl && !keyEl.value) keyEl.value = cfg.key || SUPABASE_KEY;
+
   renderCards();
   renderSummary();
   renderReport();
   renderHistory();
   renderBackupNote();
-  applyRoleRestrictions();  // ← اعمال قفل دکمه‌ها بعد از رندر
+  renderRolePill();
+  renderMasterBanner();
+  renderSetupWarning();
+  applyRoleRestrictions();
 }
 
-function renderBackupNote(){
-  const el = document.getElementById('backupNote');
-  if(!el) return;
-  if(!data.lastBackup){
-    el.className = 'backup-note warn';
-    el.textContent = '⚠️ هنوز پشتیبان نگرفته‌ای — همین حالا یک فایل پشتیبان بگیر';
-  } else {
-    el.className = 'backup-note';
-    el.textContent = '✅ آخرین پشتیبان‌گیری: ' + data.lastBackup;
+/* ================== Sync ================== */
+function savedSyncConfig() {
+  try { return JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || 'null') || {}; }
+  catch { return {}; }
+}
+
+function setSyncStatus(status) {
+  syncState = status;
+  const badge = document.getElementById('syncBadge');
+  const text  = document.getElementById('syncText');
+  if (!badge || !text) return;
+  badge.className = 'sync-pill ' + status;
+  let msg = status === 'online' ? '🟢 آنلاین و متصل'
+          : status === 'connecting' ? '🟡 در حال اتصال...'
+          : '🔴 آفلاین (ذخیره محلی)';
+  if (pendingQueue.length > 0) msg += ` (${fa(pendingQueue.length)} در صف)`;
+  text.textContent = msg;
+  applyRoleRestrictions();
+  renderSetupWarning();
+}
+
+function startSupabase() {
+  if (!window.supabase || !window.supabase.createClient) {
+    setSyncStatus('offline'); return;
+  }
+  const saved = savedSyncConfig();
+  const url = (saved.url || SUPABASE_URL).trim();
+  const key = (saved.key || SUPABASE_KEY).trim();
+  if (!url || !key) { setSyncStatus('offline'); return; }
+  try {
+    supabaseClient = window.supabase.createClient(url, key);
+    setSyncStatus('connecting');
+    subscribeRealtime();
+    fetchAll();
+  } catch(e) {
+    console.error(e); setSyncStatus('offline');
   }
 }
 
-/* ================== پشتیبان ================== */
-function backupJSON(){
-  return JSON.stringify({ app:'kavosh-beton-warehouse', version:4, exportedAt:new Date().toISOString(), data }, null, 2);
-}
-
-function markBackup(){
-  data.lastBackup = faDate() + ' — ' + new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
-  save();
-  renderBackupNote();
-}
-
-function backupFileName(){
-  const d = new Date();
-  return `kavosh-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-}
-
-function exportBackup(){
-  const blob = new Blob([backupJSON()], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = backupFileName();
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url), 1500);
-  markBackup();
-  toast('فایل پشتیبان ذخیره شد', 'ok');
-}
-
-async function shareBackup(){
-  const text = backupJSON();
-  const file = new File([text], backupFileName(), {type:'application/json'});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{
-      await navigator.share({ files:[file], title:'پشتیبان انبار کاوش بتن', text:'فایل پشتیبان انبار' });
-      markBackup();
-      return;
-    }catch(e){}
+function subscribeRealtime() {
+  if (!supabaseClient) return;
+  if (realtimeChannel) {
+    try { supabaseClient.removeChannel(realtimeChannel); } catch(e) {}
+    realtimeChannel = null;
   }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    try{ await navigator.clipboard.writeText(text); markBackup(); toast('متن پشتیبان کپی شد؛ در واتساپ بفرست', 'ok'); return; }catch(e){}
-  }
-  fallbackCopy(text);
-  markBackup();
+  realtimeChannel = supabaseClient
+    .channel('kavosh-v5')
+    .on('postgres_changes', { event:'*', schema:'public', table:'inventory_logs' }, () => scheduleRefetch())
+    .on('postgres_changes', { event:'*', schema:'public', table:'products' }, () => scheduleRefetch())
+    .on('postgres_changes', { event:'*', schema:'public', table:'device_status' }, payload => {
+      if (payload.new && payload.new.role === 'master') {
+        masterLastSeen = payload.new.last_seen;
+        renderMasterBanner();
+      }
+    })
+    .subscribe(status => {
+      if (status === 'SUBSCRIBED') setSyncStatus('online');
+      else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') setSyncStatus('offline');
+      else setSyncStatus('connecting');
+    });
 }
 
-function importBackup(ev){
-  if(!canModify()){
-    toast('شما در دفتر هستید و اینترنت قطع است.','err');
-    ev.target.value = '';
-    return;
-  }
-  const file = ev.target.files && ev.target.files[0];
-  ev.target.value = '';
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try{
-      const parsed = JSON.parse(reader.result);
-      const incoming = parsed && parsed.data ? parsed.data : parsed;
-      if(!incoming || !incoming.items) throw new Error('bad');
-      if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')) return;
-      const fresh = { date:incoming.date || todayKey(), items:freshItems(), log:Array.isArray(incoming.log)?incoming.log:[], lastBackup:incoming.lastBackup||'' };
-      PRODUCTS.forEach(p=>{
-        const it = incoming.items[p.key] || {};
-        fresh.items[p.key] = { stock:Number(it.stock)||0, prod:Number(it.prod)||0, exit:Number(it.exit)||0 };
+function scheduleRefetch() {
+  clearTimeout(refetchTimer);
+  refetchTimer = setTimeout(() => {
+    if (syncState === 'online' || syncState === 'connecting') fetchAll();
+  }, 300);
+}
+
+async function fetchAll() {
+  if (!supabaseClient) return;
+  try {
+    const [prodRes, logRes, statusRes] = await Promise.all([
+      supabaseClient.from('products').select('*'),
+      supabaseClient.from('inventory_logs').select('*').order('occurred_at', { ascending: true }),
+      supabaseClient.from('device_status').select('*')
+    ]);
+    if (prodRes.error) throw prodRes.error;
+    if (logRes.error)  throw logRes.error;
+
+    if (!statusRes.error && statusRes.data) {
+      statusRes.data.forEach(row => {
+        if (row.role === 'master') masterLastSeen = row.last_seen;
       });
-      data = fresh;
-      save(); renderAll();
-      toast('پشتیبان با موفقیت بازیابی شد', 'ok');
-    }catch(e){
-      toast('فایل پشتیبان معتبر نیست', 'err');
     }
-  };
-  reader.readAsText(file);
+
+    serverProducts = prodRes.data || [];
+    serverLogs = logRes.data || [];
+    saveCache();
+    recomputeData();
+    renderAll();
+    setSyncStatus('online');
+
+    // If master and pending exists, flush
+    if (deviceRole === 'master' && pendingQueue.length > 0) {
+      flushPending();
+    }
+    // Presence
+    startPresence();
+  } catch(e) {
+    console.error('fetchAll err', e);
+    setSyncStatus('offline');
+  }
 }
 
-/* ================== تب‌ها ================== */
-document.querySelectorAll('.tab').forEach(t=>{
-  t.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active');
-    document.getElementById('panel-'+t.dataset.tab).classList.add('active');
-  });
-});
+async function flushPending() {
+  if (flushing) return;
+  if (!supabaseClient || syncState !== 'online' || pendingQueue.length === 0) return;
+  flushing = true;
+  try {
+    const queue = [...pendingQueue];
+    let success = 0;
+    for (const tx of queue) {
+      const { _pending, ...cleanTx } = tx;
+      try {
+        const { error } = await supabaseClient
+          .from('inventory_logs')
+          .upsert(cleanTx, { onConflict: 'id' });
+        if (error) throw error;
+        pendingQueue = pendingQueue.filter(p => p.id !== tx.id);
+        success++;
+      } catch(e) {
+        console.warn('flush failed', tx.id, e);
+        break;
+      }
+    }
+    if (success > 0) {
+      saveCache();
+      recomputeData();
+      renderAll();
+      setSyncStatus('online');
+      await fetchAll();
+    }
+  } finally {
+    flushing = false;
+  }
+}
 
-/* ================== مدال ثبت آمار ================== */
-function openModal(key){
+async function updatePresence() {
+  if (!supabaseClient || syncState !== 'online') return;
+  try {
+    await supabaseClient.from('device_status').upsert({
+      role: deviceRole,
+      last_seen: new Date().toISOString()
+    }, { onConflict: 'role' });
+  } catch(e) {}
+}
+
+function startPresence() {
+  if (presenceTimer) clearInterval(presenceTimer);
+  updatePresence();
+  presenceTimer = setInterval(updatePresence, 30000);
+}
+
+function applySyncConfig() {
+  const url = (document.getElementById('syncUrl').value || SUPABASE_URL).trim();
+  const key = document.getElementById('syncKey').value.trim();
+  if (!url || !key) { toast('آدرس و کلید Supabase را وارد کنید','err'); return; }
+  try { localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify({ url, key })); } catch(e) {}
+  if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+  if (realtimeChannel && supabaseClient) {
+    try { supabaseClient.removeChannel(realtimeChannel); } catch(e) {}
+    realtimeChannel = null;
+  }
+  supabaseClient = null;
+  setSyncStatus('connecting');
+  startSupabase();
+  toast('تنظیمات اتصال ذخیره شد','ok');
+}
+
+/* ================== Role ================== */
+function openRoleSettings() {
+  document.getElementById('roleModal').classList.add('open');
+  document.getElementById('rolePassword').value = '';
+  document.getElementById('rolePassword').style.display = 'block';
+  document.getElementById('checkPassBtn').style.display = 'block';
+  document.getElementById('roleSelect').style.display = 'none';
+  document.getElementById('saveRoleBtn').style.display = 'none';
+  setTimeout(() => document.getElementById('rolePassword').focus(), 100);
+}
+function closeRoleSettings() {
+  document.getElementById('roleModal').classList.remove('open');
+}
+function checkRolePassword() {
+  if (document.getElementById('rolePassword').value === ROLE_PASSWORD) {
+    document.getElementById('rolePassword').style.display = 'none';
+    document.getElementById('checkPassBtn').style.display = 'none';
+    document.getElementById('roleSelect').style.display = 'block';
+    document.getElementById('saveRoleBtn').style.display = 'block';
+    document.getElementById('roleSelect').value = deviceRole;
+  } else {
+    toast('رمز عبور اشتباه است!','err');
+  }
+}
+function saveRole() {
+  deviceRole = document.getElementById('roleSelect').value;
+  localStorage.setItem(ROLE_KEY, deviceRole);
+  closeRoleSettings();
+  toast(`نقش دستگاه به ${deviceRole === 'master' ? 'کارگاه' : 'دفتر'} تغییر یافت`,'ok');
+  applyRoleRestrictions();
+  renderRolePill();
+  renderMasterBanner();
+  updatePresence();
+}
+function canModify() {
+  return !(deviceRole === 'replica' && syncState !== 'online');
+}
+function applyRoleRestrictions() {
+  const isOnline = (syncState === 'online');
+  const isReplica = (deviceRole === 'replica');
+  const shouldDisable = (isReplica && !isOnline);
+
+  document.querySelectorAll('.btn-add').forEach(b => b.classList.toggle('disabled-action', shouldDisable));
+  document.querySelectorAll('.btn-prod, .btn-exit').forEach(b => b.classList.toggle('disabled-action', shouldDisable));
+  document.querySelectorAll('.hdel').forEach(b => b.classList.toggle('disabled-action', shouldDisable));
+  document.querySelectorAll('#panel-history .btn-danger-soft').forEach(b => b.classList.toggle('disabled-action', shouldDisable));
+
+  if (isReplica && syncState === 'offline') {
+    const badge = document.getElementById('syncBadge');
+    const text  = document.getElementById('syncText');
+    if (badge && text) {
+      badge.className = 'sync-pill offline-locked';
+      text.textContent = '🔴 آفلاین (دفتر قفل شد)';
+    }
+  }
+}
+
+/* ================== Modal ================== */
+function openModal(key) {
   activeKey = key;
-  const p = PRODUCTS.find(x=>x.key===key);
+  const p = PRODUCTS.find(x => x.key === key);
   document.getElementById('mIcon').innerHTML = p.img;
   document.getElementById('mIcon').style.background = `color-mix(in srgb, ${p.accent} 16%, #fff)`;
   document.getElementById('mIcon').style.borderColor = `color-mix(in srgb, ${p.accent} 35%, #fff)`;
   document.getElementById('mTitle').textContent = p.name;
-  document.getElementById('mSub').textContent = `موجودی فعلی: ${fa(data.items[key].stock)} عدد`;
-  document.getElementById('qty').value = "";
+  const stock = (data.items[key] || {}).stock || 0;
+  document.getElementById('mSub').textContent = `موجودی فعلی: ${fa(stock)} عدد`;
+  document.getElementById('qty').value = '';
+  document.getElementById('note').value = '';
   document.getElementById('overlay').classList.add('open');
-  setTimeout(()=>document.getElementById('qty').focus(), 120);
+  setTimeout(() => document.getElementById('qty').focus(), 120);
 }
-
-function closeModal(){
+function closeModal() {
   document.getElementById('overlay').classList.remove('open');
   activeKey = null;
 }
-
-function parseQty(v){
+function parseQty(v) {
   const map = {'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
-  const s = String(v).replace(/[۰-۹٠-٩]/g, c=>map[c]).replace(/[^\d]/g,'');
+  const s = String(v).replace(/[۰-۹٠-٩]/g, c => map[c]).replace(/[^\d]/g,'');
   return s ? parseInt(s,10) : 0;
 }
-
-function setQty(n){ document.getElementById('qty').value = n ? fa(n) : ''; }
-function addQty(n){
+function setQty(n) { document.getElementById('qty').value = n ? fa(n) : ''; }
+function addQty(n) {
   const cur = parseQty(document.getElementById('qty').value);
   setQty(cur + n);
 }
-
-document.getElementById('qty').addEventListener('input', e=>{
+document.getElementById('qty').addEventListener('input', e => {
   const n = parseQty(e.target.value);
   e.target.value = n ? fa(n) : '';
 });
 
-/* ================== ثبت تراکنش (V4 با صف آفلاین) ================== */
-function execute(type){
-  if(!canModify()){
-    toast('شما در دفتر هستید و اینترنت قطع است. امکان ثبت وجود ندارد.','err');
-    return;
-  }
+/* ================== Execute ================== */
+async function execute(type) {
+  if (!canModify()) { toast('شما در دفتر هستید و اینترنت قطع است. امکان ثبت وجود ندارد.','err'); return; }
   const qty = parseQty(document.getElementById('qty').value);
-  if(!qty || qty <= 0){
-    toast('لطفاً تعداد معتبر وارد کنید', 'err');
-    document.getElementById('qty').focus();
-    return;
-  }
+  if (!qty || qty <= 0) { toast('لطفاً تعداد معتبر وارد کنید','err'); document.getElementById('qty').focus(); return; }
+  const note = (document.getElementById('note').value || '').trim();
   const it = data.items[activeKey];
-  if(type === 'exit' && qty > it.stock){
-    toast('موجودی انبار کافی نیست (' + fa(it.stock) + ' عدد)', 'err');
-    return;
+  if (type === 'exit' && qty > it.stock) {
+    toast('موجودی انبار کافی نیست (' + fa(it.stock) + ' عدد)','err'); return;
   }
-  const p = PRODUCTS.find(x=>x.key===activeKey);
-  const tx = { key:activeKey, type, qty, time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}) };
-
-  if(type === 'prod'){ it.prod += qty; it.stock += qty; }
-  else { it.exit += qty; it.stock -= qty; }
-
-  data.log.push(tx);
-
-  // صف آفلاین: اگر آفلاین هستیم، تراکنش را برای پوشِ بعدی نگه می‌داریم
-  if(syncState !== 'online'){
-    offlineQueue.push(tx);
-    try{ localStorage.setItem(QUEUE_KEY, JSON.stringify(offlineQueue)); }catch(e){}
-  }
-
-  save();
+  const p = PRODUCTS.find(x => x.key === activeKey);
+  const tx = {
+    id: uuid(),
+    product_id: activeKey,
+    type: type === 'prod' ? 'production' : 'dispatch',
+    quantity: qty,
+    note: note,
+    source_role: deviceRole,
+    occurred_at: new Date().toISOString(),
+    needs_workshop_approval: deviceRole === 'replica',
+    _pending: true
+  };
+  pendingQueue.push(tx);
+  saveCache();
+  recomputeData();
   renderAll();
   closeModal();
-  toast((type==='prod'?'تولید':'خروج') + ' ' + fa(qty) + ' عدد ' + p.name + ' ثبت شد', 'ok');
+  toast((type==='prod'?'تولید':'خروج') + ' ' + fa(qty) + ' عدد ' + p.name + ' ثبت شد','ok');
+
+  if (syncState === 'online') await flushPending();
 }
 
-/* ================== گزارش ================== */
-function reportText(){
+/* ================== Delete ================== */
+async function deleteLog(idx) {
+  if (!canModify()) { toast('شما در دفتر هستید و اینترنت قطع است.','err'); return; }
+  const log = data.log[idx];
+  if (!log) return;
+  const p = PRODUCTS.find(x => x.key === log.key);
+  if (!confirm(`این مورد حذف شود؟\n${p?p.name:log.key} — ${log.type==='prod'?'تولید':'خروج'} ${fa(log.qty)} عدد`)) return;
+
+  if (log.pending) {
+    pendingQueue = pendingQueue.filter(x => x.id !== log.id);
+    saveCache(); recomputeData(); renderAll();
+    toast('مورد از صف آفلاین حذف شد','ok');
+    return;
+  }
+
+  if (syncState !== 'online') {
+    toast('برای حذف تراکنش سرور، باید آنلاین باشید','err'); return;
+  }
+  try {
+    const { error } = await supabaseClient.from('inventory_logs').delete().eq('id', log.id);
+    if (error) throw error;
+    serverLogs = serverLogs.filter(l => l.id !== log.id);
+    saveCache(); recomputeData(); renderAll();
+    toast('مورد حذف شد','ok');
+  } catch(e) {
+    console.error(e);
+    toast('حذف ناموفق بود','err');
+  }
+}
+
+/* ================== Reset today ================== */
+async function resetToday() {
+  if (!canModify()) { toast('شما در دفتر هستید و اینترنت قطع است.','err'); return; }
+  if (!data.log.length) { toast('امروز تراکنشی ثبت نشده','err'); return; }
+  if (!confirm('همه تراکنش‌های امروز حذف شود؟\nموجودی انبار به حالت قبل از امروز برمی‌گردد.')) return;
+  if (syncState !== 'online') { toast('برای این کار باید آنلاین باشید','err'); return; }
+
+  const todayStr = todayKey();
+  const ids = data.log.filter(l => !l.pending && l.id).map(l => l.id);
+
+  try {
+    if (ids.length > 0) {
+      const { error } = await supabaseClient.from('inventory_logs').delete().in('id', ids);
+      if (error) throw error;
+    }
+    pendingQueue = pendingQueue.filter(p => localDateKey(p.occurred_at) !== todayStr);
+    saveCache();
+    await fetchAll();
+    toast('تراکنش‌های امروز حذف شدند','ok');
+  } catch(e) {
+    console.error(e);
+    toast('حذف ناموفق بود','err');
+  }
+}
+
+/* ================== Report ================== */
+function reportText() {
   let t = `📊 گزارش تولید و انبار کاوش بتن\n📅 ${faDate()}\n\n`;
-  PRODUCTS.forEach(p=>{
-    const it = data.items[p.key];
+  PRODUCTS.forEach(p => {
+    const it = data.items[p.key] || { stock:0, prod:0, exit:0 };
     t += `🔹 ${p.name}:\nتولید: ${fa(it.prod)} | خروج: ${fa(it.exit)}\n📦 موجودی نهایی: ${fa(it.stock)}\n\n`;
   });
   t += `— ارسال شده از اپلیکیشن کارگاه`;
   return t;
 }
-
-function shareReport(){
+function shareReport() {
   const text = reportText();
-  if(navigator.share){
-    navigator.share({ title:'گزارش کارگاه کاوش بتن', text }).catch(()=>{});
-  } else {
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank');
-  }
+  if (navigator.share) navigator.share({ title:'گزارش کارگاه کاوش بتن', text }).catch(()=>{});
+  else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank');
 }
-
-function copyReport(){
+function copyReport() {
   const text = reportText();
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(()=>toast('متن گزارش کپی شد','ok')).catch(()=>fallbackCopy(text));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast('متن گزارش کپی شد','ok')).catch(() => fallbackCopy(text));
   } else fallbackCopy(text);
 }
-function fallbackCopy(text){
+function fallbackCopy(text) {
   const ta = document.createElement('textarea');
   ta.value = text; document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); toast('متن گزارش کپی شد','ok'); }
-  catch(e){ toast('کپی ناموفق بود','err'); }
+  try { document.execCommand('copy'); toast('متن گزارش کپی شد','ok'); }
+  catch(e) { toast('کپی ناموفق بود','err'); }
   document.body.removeChild(ta);
 }
 
-function deleteLog(i){
-  if(!canModify()){
-    toast('شما در دفتر هستید و اینترنت قطع است.','err');
-    return;
+/* ================== Backup ================== */
+function backupJSON() {
+  return JSON.stringify({
+    app: 'kavosh-beton-warehouse',
+    version: 5,
+    exportedAt: new Date().toISOString(),
+    products: serverProducts,
+    logs: serverLogs,
+    pending: pendingQueue
+  }, null, 2);
+}
+function backupFileName() {
+  const d = new Date();
+  return `kavosh-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+}
+function markBackup() {
+  const val = faDate() + ' — ' + new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  try { localStorage.setItem('kavosh_v5_lastBackup', val); } catch(e) {}
+  renderBackupNote();
+}
+function exportBackup() {
+  const blob = new Blob([backupJSON()], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = backupFileName();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  markBackup();
+  toast('فایل پشتیبان ذخیره شد','ok');
+}
+async function shareBackup() {
+  const text = backupJSON();
+  const file = new File([text], backupFileName(), {type:'application/json'});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try {
+      await navigator.share({ files:[file], title:'پشتیبان انبار کاوش بتن', text:'فایل پشتیبان انبار' });
+      markBackup(); return;
+    } catch(e) {}
   }
-  const l = data.log[i];
-  if(!l) return;
-  const p = PRODUCTS.find(x=>x.key===l.key);
-  if(!confirm(`این مورد حذف شود؟\n${p?p.name:l.key} — ${l.type==='prod'?'تولید':'خروج'} ${fa(l.qty)} عدد`)) return;
-  const it = data.items[l.key];
-  if(l.type === 'prod'){ it.prod = Math.max(0, it.prod - l.qty); it.stock -= l.qty; }
-  else { it.exit = Math.max(0, it.exit - l.qty); it.stock += l.qty; }
-  data.log.splice(i,1);
-  save(); renderAll();
-  toast('مورد از تاریخچه حذف شد', 'ok');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); markBackup(); toast('متن پشتیبان کپی شد','ok'); return; } catch(e) {}
+  }
+  fallbackCopy(text); markBackup();
+}
+function importBackup(ev) {
+  if (!canModify()) { toast('شما در دفتر هستید و اینترنت قطع است.','err'); ev.target.value=''; return; }
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const backup = parsed && parsed.data ? parsed.data : parsed;
+      if (!backup || (!backup.products && !backup.logs)) throw new Error('bad');
+      if (!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')) return;
+
+      if (syncState !== 'online') {
+        // Offline restore: replace local cache
+        if (Array.isArray(backup.products)) serverProducts = backup.products;
+        if (Array.isArray(backup.logs)) serverLogs = backup.logs;
+        if (Array.isArray(backup.pending)) pendingQueue = backup.pending;
+        saveCache(); recomputeData(); renderAll();
+        toast('پشتیبان بازیابی شد (محلی)','ok');
+        return;
+      }
+
+      if (deviceRole !== 'master') {
+        toast('فقط کارگاه می‌تواند پشتیبان را روی سرور بازیابی کند','err'); return;
+      }
+
+      // Upsert products
+      if (Array.isArray(backup.products)) {
+        for (const p of backup.products) {
+          await supabaseClient.from('products').upsert({
+            id: p.id, name: p.name, unit: p.unit || 'عدد', initial_stock: p.initial_stock || 0
+          }, { onConflict: 'id' });
+        }
+      }
+      // Insert logs not already on server
+      if (Array.isArray(backup.logs)) {
+        const existingIds = new Set(serverLogs.map(l => l.id));
+        const toInsert = backup.logs.filter(l => l.id && !existingIds.has(l.id)).map(l => ({
+          id: l.id,
+          product_id: l.product_id,
+          type: l.type,
+          quantity: l.quantity,
+          note: l.note || '',
+          source_role: l.source_role || 'master',
+          needs_workshop_approval: false,
+          occurred_at: l.occurred_at || new Date().toISOString()
+        }));
+        if (toInsert.length > 0) {
+          const { error } = await supabaseClient.from('inventory_logs').upsert(toInsert, { onConflict: 'id' });
+          if (error) throw error;
+        }
+      }
+      await fetchAll();
+      toast('پشتیبان بازیابی شد','ok');
+    } catch(e) {
+      console.error(e);
+      toast('فایل پشتیبان معتبر نیست','err');
+    }
+  };
+  reader.readAsText(file);
 }
 
-function resetToday(){
-  if(!canModify()){
-    toast('شما در دفتر هستید و اینترنت قطع است.','err');
-    return;
-  }
-  if(!confirm('تولید و خروج امروز همه محصولات صفر شود؟ (موجودی انبار حفظ می‌شود)')) return;
-  PRODUCTS.forEach(p=>{ data.items[p.key].prod = 0; data.items[p.key].exit = 0; });
-  data.log = [];
-  save(); renderAll();
-  toast('آمار امروز صفر شد', 'ok');
-}
-
-function clearHistory(){
-  if(!canModify()){
-    toast('شما در دفتر هستید و اینترنت قطع است.','err');
-    return;
-  }
-  if(!data.log.length){ toast('تاریخچه خالی است','err'); return; }
-  if(confirm('تاریخچه امروز پاک شود؟ (فقط لیست پاک می‌شود، موجودی و آمار تغییر نمی‌کند)')){
-    data.log = []; save(); renderHistory(); applyRoleRestrictions(); toast('تاریخچه پاک شد','ok');
-  }
-}
+/* ================== Tabs ================== */
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+  });
+});
 
 /* ================== Toast ================== */
 let toastTimer = null;
-function toast(msg, kind){
+function toast(msg, kind) {
   const el = document.getElementById('toast');
   el.className = 'toast ' + (kind||'');
-  el.innerHTML = (kind==='ok'?'✅ ':(kind==='err'?'⚠️ ':'')) + msg;
+  el.innerHTML = (kind==='ok'?'✅ ':(kind==='err'?'⚠️ ':'')) + escapeHtml(msg);
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-/* ================== شروع ================== */
-load();
-renderAll();
-if(storageRisk()){
-  setTimeout(()=>toast('حالت ناشناس/محدود: با بستن مرورگر اطلاعات پاک می‌شود؛ پشتیبان بگیر','err'),600);
-}
-window.addEventListener('online', () => {
-  toast('اینترنت وصل شد، در حال همگام‌سازی...', 'ok');
+/* ================== Boot ================== */
+(function boot() {
+  deviceRole = localStorage.getItem(ROLE_KEY) || 'replica';
+  loadCache();
+  recomputeData();
+  renderAll();
   setSyncStatus('connecting');
   startSupabase();
-  if (typeof pushCloudState === 'function' && deviceRole === 'master' && (offlineQueue.length > 0 || pendingLocalChanges)) {
-    pushCloudState();
+})();
+
+window.addEventListener('online', () => {
+  toast('اینترنت وصل شد، در حال همگام‌سازی...','ok');
+  setSyncStatus('connecting');
+  if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+  if (realtimeChannel && supabaseClient) {
+    try { supabaseClient.removeChannel(realtimeChannel); } catch(e) {}
+    realtimeChannel = null;
   }
+  supabaseClient = null;
+  startSupabase();
 });
 window.addEventListener('offline', () => {
   setSyncStatus('offline');
-  toast('اینترنت قطع شد — ذخیره محلی فعال است', 'err');
+  toast('اینترنت قطع شد — ذخیره محلی فعال است','err');
 });
 </script>
 </body>
