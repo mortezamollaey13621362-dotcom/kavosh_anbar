@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>انبار کاوش بتن</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v3.3.0/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --green:#10b981;
+  --green-d:#047857;
+  --red:#ef4444;
+  --red-d:#b91c1c;
+  --blue:#3b82f6;
+  --blue-d:#1d4ed8;
+  --amber:#f59e0b;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box;font-family:'Vazirmatn',sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 500px at 100% -10%, #dbeafe 0%, transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, #dcfce7 0%, transparent 55%),
+    var(--bg);
+  min-height:100vh;
+  color:var(--ink);
+  display:flex;justify-content:center;
+  padding:16px 12px 32px;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit}
+.shell{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
+
+/* ===== Header ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 55%,#0e7490 100%);
+  color:#fff;border-radius:26px;padding:20px 20px 18px;
+  box-shadow:0 18px 40px rgba(15,23,42,.28);
+}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.35}
+.hero::before{width:160px;height:160px;background:#38bdf8;top:-70px;left:-40px}
+.hero::after{width:140px;height:140px;background:#34d399;bottom:-80px;right:-30px}
+.hero-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  font-size:22px;backdrop-filter:blur(6px);
+}
+.brand h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.3px}
+.brand p{margin:3px 0 0;font-size:12.5px;color:#cbd5e1;font-weight:700}
+.date-pill{
+  font-size:11.5px;font-weight:800;color:#e2e8f0;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:8px 12px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(6px);
+}
+.hero-stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.hstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 8px;text-align:center;backdrop-filter:blur(6px)}
+.hstat b{display:block;font-size:23px;font-weight:900;line-height:1.2}
+.hstat span{font-size:11.5px;color:#cbd5e1;font-weight:800}
+.hstat.g b{color:#6ee7b7}
+.hstat.r b{color:#fca5a5}
+
+/* ===== Tabs ===== */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
+.tab{padding:12px 6px;border-radius:13px;font-size:14.5px;font-weight:900;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;transition:.22s}
+.tab.active{background:linear-gradient(135deg,#0f172a,#1e40af);color:#fff;box-shadow:0 8px 18px rgba(30,64,175,.28)}
+.tab svg{width:16px;height:16px}
+
+/* ===== Panels ===== */
+.panel{display:none;flex-direction:column;gap:12px;animation:fade .25s ease}
+.panel.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Product cards ===== */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{
+  position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 13px 13px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px;transition:transform .18s, box-shadow .18s;
+}
+.pcard:active{transform:scale(.985)}
+.pcard::after{content:"";position:absolute;inset:auto -30px -40px auto;width:110px;height:110px;border-radius:50%;opacity:.1;background:var(--accent)}
+.pcard-head{display:flex;align-items:center;gap:9px;position:relative}
+.picon{width:52px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%, #fff);border:1px solid color-mix(in srgb,var(--accent) 30%, #fff);overflow:hidden;flex:0 0 auto}
+.picon svg{width:46px;height:36px;display:block}
+.pname{font-size:17px;font-weight:900;line-height:1.25;letter-spacing:-.2px}
+.psub{font-size:11.5px;color:var(--muted);font-weight:800;margin-top:3px}
+.stock-box{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%, #fff),#fff);border:1px dashed color-mix(in srgb,var(--accent) 35%, #fff);border-radius:15px;padding:9px 8px;text-align:center}
+.stock-box .lbl{font-size:11.5px;color:var(--muted);font-weight:800}
+.stock-box .val{display:block;font-size:36px;font-weight:900;line-height:1.15;color:var(--ink);letter-spacing:-.5px}
+.stock-box .val.low{color:var(--red)}
+.stock-box .val.zero{color:#94a3b8}
+.pstats{display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:800}
+.pstats .pill{flex:1;text-align:center;border-radius:10px;padding:6px 4px;background:#f8fafc;border:1px solid var(--line)}
+.pstats .pill b{display:block;font-size:17px;margin-top:2px}
+.pstats .prod b{color:var(--green)}
+.pstats .exit b{color:var(--red)}
+.btn-add{
+  position:relative;width:100%;padding:13px;border-radius:14px;font-size:14px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 6px 0 color-mix(in srgb,var(--accent2) 70%, #000);
+  transition:transform .1s, box-shadow .1s;display:flex;align-items:center;justify-content:center;gap:7px;
+  letter-spacing:-.2px;
+}
+.btn-add:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent2) 70%, #000)}
+
+/* ===== Report panel ===== */
+.report-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.report-card h3{margin:0 0 12px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:14.5px;font-weight:800}
+.rrow:last-child{border-bottom:0}
+.rrow .rname{display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.rvals{display:flex;gap:10px;font-size:12px;font-weight:800}
+.rvals .g{color:var(--green)}
+.rvals .r{color:var(--red)}
+.rvals .s{color:var(--ink)}
+.btn-primary{
+  width:100%;padding:16px;border-radius:16px;font-size:16px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 7px 0 #047857;
+  display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .1s, box-shadow .1s;
+}
+.btn-primary:active{transform:translateY(6px);box-shadow:0 1px 0 #047857}
+.btn-ghost{
+  width:100%;padding:14px;border-radius:15px;font-size:14.5px;font-weight:800;color:#334155;background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-ghost:active{transform:scale(.99)}
+.btn-danger-soft{color:#b91c1c;border-color:#fecaca;background:#fff5f5}
+
+/* ===== History ===== */
+.hist-list{display:flex;flex-direction:column;gap:8px}
+.hitem{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 12px;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+.hicon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:900;flex:0 0 auto}
+.hicon.p{background:#dcfce7;color:#047857}
+.hicon.e{background:#fee2e2;color:#b91c1c}
+.hinfo{flex:1;min-width:0}
+.hinfo b{display:block;font-size:14px;font-weight:900}
+.hinfo span{font-size:11.5px;color:var(--muted);font-weight:700}
+.hqty{font-size:16px;font-weight:900}
+.hqty.p{color:var(--green)}
+.hqty.e{color:var(--red)}
+.hdel{width:30px;height:30px;border-radius:9px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:14px;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+.empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:13px;font-weight:700;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty .big{font-size:34px;display:block;margin-bottom:8px;opacity:.7}
+
+/* ===== Modal ===== */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(6px);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.overlay.open{display:flex;animation:fade .2s ease}
+.sheet{
+  width:100%;max-width:520px;background:#fff;border-radius:26px;padding:18px 18px 20px;
+  box-shadow:0 -10px 50px rgba(0,0,0,.35);animation:up .28s cubic-bezier(.22,1,.36,1);
+  max-height:92vh;overflow:auto;
+}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-title{display:flex;align-items:center;gap:10px}
+.sheet-title .picon{width:56px;height:46px;font-size:21px}
+.sheet-title .picon svg{width:50px;height:40px}
+.sheet-title h3{margin:0;font-size:19px;font-weight:900}
+.sheet-title p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-weight:800}
+.x{width:36px;height:36px;border-radius:12px;background:#f1f5f9;color:#64748b;font-size:18px;font-weight:900;display:grid;place-items:center}
+.qty-wrap{position:relative;margin-bottom:12px}
+.qty-input{
+  width:100%;padding:16px 14px;border:2px solid var(--line);background:#f8fafc;border-radius:16px;
+  font-size:28px;font-weight:900;text-align:center;color:var(--ink);outline:none;transition:.2s;
+}
+.qty-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+.qty-input::placeholder{font-size:15px;font-weight:700;color:#94a3b8}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+.quick button{padding:9px 4px;border-radius:11px;background:#f1f5f9;border:1px solid var(--line);font-size:12px;font-weight:900;color:#334155}
+.quick button:active{background:#e2e8f0}
+.actions{display:flex;flex-direction:column;gap:10px}
+.btn-prod,.btn-exit{border-radius:15px;padding:16px;font-size:16px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,box-shadow .1s}
+.btn-prod{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 0 #047857}
+.btn-exit{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 0 #b91c1c}
+.btn-prod:active,.btn-exit:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn-cancel{padding:13px;border-radius:13px;background:#f1f5f9;color:#64748b;font-size:14px;font-weight:800}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;top:16px;left:50%;transform:translate(-50%,-120%);
+  background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:800;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:200;display:flex;align-items:center;gap:8px;
+  transition:transform .3s cubic-bezier(.22,1,.36,1);white-space:nowrap;
+}
+.toast.show{transform:translate(-50%,0)}
+.toast.ok{background:linear-gradient(135deg,#059669,#10b981)}
+.toast.err{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.toast .undo{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:9px;font-size:11.5px;font-weight:900}
+
+.backup-note{margin-top:14px;padding:11px 13px;border-radius:13px;background:#f8fafc;border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+.backup-note.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.footer-note{text-align:center;font-size:10.5px;color:#94a3b8;font-weight:700;padding:4px 0 8px}
+@media (max-width:360px){
+  .cards{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ===== Sync indicator ===== */
+.sync-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  padding:6px 11px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  color:#e2e8f0;backdrop-filter:blur(6px);white-space:nowrap;
+}
+.sync-pill .sd{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.sync-pill.online .sd{background:#34d399;box-shadow:0 0 8px #34d399}
+.sync-pill.connecting .sd{background:#fbbf24;animation:pulse 1.2s infinite}
+.sync-pill.offline .sd{background:#f87171}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sync-hero{display:flex;flex-direction:column;align-items:flex-end;gap:0}
+.sync-settings{margin-top:10px;padding:11px 13px;border-radius:13px;background:#f8fafc;border:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.sync-settings input{width:100%;padding:9px 10px;margin-top:6px;border:1.5px solid var(--line);border-radius:11px;font-size:12px;font-weight:700;background:#fff;color:var(--ink);outline:none}
+.sync-settings input:focus{border-color:var(--blue)}
+.sync-settings .btn-sync{margin-top:8px;padding:9px;border-radius:11px;background:#0f172a;color:#fff;font-size:12.5px;font-weight:900;width:100%}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="logo">🧱</div>
+        <div>
+          <h1>انبار کاوش بتن</h1>
+          <p>مدیریت تولید و خروجی کارگاه</p>
+        </div>
+      </div>
+      <div class="sync-hero">
+        <div class="date-pill" id="todayDate">—</div>
+        <div class="sync-pill connecting" id="syncBadge"><span class="sd"></span><span id="syncText">🟡 در حال اتصال...</span></div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b id="sumStock">۰</b><span>موجودی کل</span></div>
+      <div class="hstat g"><b id="sumProd">۰</b><span>تولید امروز</span></div>
+      <div class="hstat r"><b id="sumExit">۰</b><span>خروج امروز</span></div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="stock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg>
+      انبار
+    </button>
+    <button class="tab" data-tab="report">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+      گزارش امروز
+    </button>
+    <button class="tab" data-tab="backup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+      پشتیبان
+    </button>
+    <button class="tab" data-tab="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>
+      تاریخچه
+    </button>
+  </nav>
+
+  <!-- STOCK PANEL -->
+  <section class="panel active" id="panel-stock">
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- REPORT PANEL -->
+  <section class="panel" id="panel-report">
+    <div class="report-card">
+      <h3>📋 خلاصه گزارش امروز</h3>
+      <div id="reportRows"></div>
+    </div>
+    <button class="btn-primary" onclick="shareReport()">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>
+      ارسال گزارش امروز به دفتر
+    </button>
+    <button class="btn-ghost" onclick="copyReport()">
+      📄 کپی متن گزارش
+    </button>
+  </section>
+
+  <!-- BACKUP PANEL -->
+  <section class="panel" id="panel-backup">
+    <div class="report-card">
+      <h3>💾 پشتیبان‌گیری و بازیابی</h3>
+      <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.9">
+        با گرفتن فایل پشتیبان، اطلاعات انبار در یک فایل ذخیره می‌شود؛ اگر دیتای مرورگر پاک شد یا گوشی عوض شد، با همان فایل همه‌چیز را برمی‌گردانی.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn-primary" onclick="exportBackup()">⬇️ دریافت فایل پشتیبان</button>
+        <button class="btn-ghost" onclick="shareBackup()">📤 ارسال فایل پشتیبان به واتساپ</button>
+        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ بازیابی از فایل پشتیبان</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+      </div>
+      <div class="backup-note" id="backupNote"></div>
+      <div class="sync-settings">
+        <b>☁️ همگام‌سازی ابری (Supabase)</b>
+        <div style="margin-top:6px;line-height:1.8">با تنظیم آدرس و کلید Supabase، اطلاعات به‌صورت خودکار روی همه دستگاه‌ها همگام می‌شود.</div>
+        <label>Supabase URL</label>
+        <input id="syncUrl" type="text" placeholder="https://xxx.supabase.co">
+        <label>Anon / Publishable Key</label>
+        <input id="syncKey" type="text" placeholder="anon public key">
+        <button class="btn-sync" onclick="applySyncConfig()">💾 ذخیره اتصال و همگام‌سازی</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY PANEL -->
+  <section class="panel" id="panel-history">
+    <div class="hist-list" id="histList"></div>
+    <button class="btn-ghost btn-danger-soft" onclick="resetToday()">♻️ صفر کردن تولید و خروج امروز</button>
+    <button class="btn-ghost btn-danger-soft" onclick="clearHistory()">🗑 پاک کردن لیست تاریخچه</button>
+  </section>
+
+  <div class="footer-note">گروه تولیدی کاوش بتن • نسخه ۳</div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title">
+        <div class="picon" id="mIcon">🧱</div>
+        <div>
+          <h3 id="mTitle">ثبت آمار</h3>
+          <p id="mSub">تعداد را وارد کنید</p>
+        </div>
+      </div>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="qty-wrap">
+      <input type="text" id="qty" class="qty-input" inputmode="numeric" autocomplete="off" placeholder="تعداد را وارد کنید">
+    </div>
+    <div class="quick">
+      <button onclick="addQty(10)">+۱۰</button>
+      <button onclick="addQty(50)">+۵۰</button>
+      <button onclick="addQty(100)">+۱۰۰</button>
+      <button onclick="setQty(0)">پاک</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn-prod" onclick="execute('prod')">➕ ثبت به عنوان تولید</button>
+      <button class="btn-exit" onclick="execute('exit')">➖ ثبت به عنوان خروج</button>
+      <button class="btn-cancel" onclick="closeModal()">انصراف و بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== داده‌ها ================== */
+const STORAGE_KEY = "kavosh_v3_db";
+const OLD_KEY = "kavosh_v2_db";
+
+const SVG_BLOCK = (body, edge, hole) => `
+<svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g${body.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${body}"/><stop offset="1" stop-color="${edge}"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="10" width="56" height="32" rx="4" fill="url(#g${body.replace('#','')})" stroke="${edge}" stroke-width="1.5"/>
+  <rect x="4" y="10" width="56" height="7" rx="4" fill="#ffffff" opacity=".35"/>
+  <circle cx="14" cy="30" r="2.4" fill="${hole}" opacity=".55"/>
+  <circle cx="24" cy="30" r="2.4" fill="${hole}" opacity=".55"/>
+  <circle cx="34" cy="30" r="2.4" fill="${hole}" opacity=".55"/>
+  <circle cx="44" cy="30" r="2.4" fill="${hole}" opacity=".55"/>
+  <circle cx="54" cy="30" r="2.4" fill="${hole}" opacity=".55"/>
+  <circle cx="14" cy="22" r="2.4" fill="${hole}" opacity=".35"/>
+  <circle cx="24" cy="22" r="2.4" fill="${hole}" opacity=".35"/>
+  <circle cx="34" cy="22" r="2.4" fill="${hole}" opacity=".35"/>
+  <circle cx="44" cy="22" r="2.4" fill="${hole}" opacity=".35"/>
+  <circle cx="54" cy="22" r="2.4" fill="${hole}" opacity=".35"/>
+</svg>`;
+
+const PRODUCTS = [
+  { key:"baghi",  name:"بلوک باغی", sub:"بلوک نما",       accent:"#f59e0b", accent2:"#d97706", img:SVG_BLOCK("#fbbf24","#b45309","#78350f") },
+  { key:"s10",    name:"سبک ۱۰",   sub:"دیوار ۱۰ سانتی", accent:"#3b82f6", accent2:"#1d4ed8", img:SVG_BLOCK("#93c5fd","#1d4ed8","#1e3a8a") },
+  { key:"s15",    name:"سبک ۱۵",   sub:"دیوار ۱۵ سانتی", accent:"#10b981", accent2:"#047857", img:SVG_BLOCK("#6ee7b7","#047857","#064e3b") },
+  { key:"saghfi", name:"سقفی",     sub:"سقف تیرچه‌بلوک", accent:"#8b5cf6", accent2:"#6d28d9", img:SVG_BLOCK("#c4b5fd","#6d28d9","#4c1d95") }
+];
+
+const fa = n => Number(n||0).toLocaleString('fa-IR');
+const faDate = () => new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+let data = { date:"", items:{}, log:[] };
+let activeKey = null;
+
+function todayKey(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function freshItems(){
+  const o = {};
+  PRODUCTS.forEach(p => o[p.key] = { stock:0, prod:0, exit:0 });
+  return o;
+}
+
+const SUPABASE_URL = 'https://wmobmubxmarnflhisqso.supabase.co';
+// The configured key can be replaced from the Backup panel; saved locally on this device.
+const SUPABASE_KEY = 'sb_publishable_Q0ZTCkaeazyTGUupkteFlA__xt_vDO8';
+const SYNC_CONFIG_KEY = 'kavosh_v3_supabase_config';
+let supabaseClient = null;
+let cloudReady = false;
+let applyingRemote = false;
+
+function setSyncStatus(status){
+  const badge=document.getElementById('syncBadge'), text=document.getElementById('syncText');
+  if(!badge||!text) return;
+  badge.className='sync-pill '+status;
+  text.textContent=status==='online'?'🟢 آنلاین و متصل به پایگاه ابری':status==='connecting'?'🟡 در حال اتصال...':'🔴 آفلاین (ذخیره محلی)';
+}
+function savedSyncConfig(){
+  try{return JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY)||'null')||{};}catch(e){return {};}
+}
+function startSupabase(){
+  if(!window.supabase || !window.supabase.createClient){setSyncStatus('offline');return;}
+  const saved=savedSyncConfig();
+  const url=(saved.url||SUPABASE_URL).trim();
+  const key=(saved.key||SUPABASE_KEY).trim();
+  if(!url || !key){setSyncStatus('offline');return;}
+  try{
+    supabaseClient=window.supabase.createClient(url,key);
+    cloudReady=true;
+    setSyncStatus('connecting');
+    subscribeRealtime();
+    fetchCloudState();
+  }catch(e){cloudReady=false;setSyncStatus('offline');}
+}
+function subscribeRealtime(){
+  if(!supabaseClient) return;
+  supabaseClient.channel('public:app_state')
+    .on('postgres_changes',{event:'*',schema:'public',table:'app_state'},payload=>{
+      if(payload.new && payload.new.data){
+        applyingRemote=true;
+        data=normalizeData(payload.new.data);
+        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
+        renderAll();
+        applyingRemote=false;
+        setSyncStatus('online');
+        toast('اطلاعات از سرور همگام شد 🔄','ok');
+      }
+    }).subscribe(status=>{
+      if(status==='SUBSCRIBED') setSyncStatus('online');
+      else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED') setSyncStatus('offline');
+      else setSyncStatus('connecting');
+    });
+}
+async function fetchCloudState(){
+  if(!supabaseClient) return;
+  try{
+    const {data:row,error}=await supabaseClient.from('app_state').select('data').eq('id','main').maybeSingle();
+    if(error) throw error;
+    if(row && row.data){
+      applyingRemote=true;
+      data=normalizeData(row.data);
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
+      renderAll();
+      applyingRemote=false;
+    }else{
+      // Empty cloud: seed from the offline-first local state.
+      await pushCloudState();
+    }
+    setSyncStatus('online');
+  }catch(e){applyingRemote=false;setSyncStatus('offline');}
+}
+async function pushCloudState(){
+  if(!supabaseClient || applyingRemote) return;
+  try{
+    const {error}=await supabaseClient.from('app_state').upsert({id:'main',data:data,updated_at:new Date().toISOString()});
+    if(error) throw error;
+    setSyncStatus('online');
+  }catch(e){setSyncStatus('offline');}
+}
+function normalizeData(saved){
+  if(!saved || !saved.items) saved={date:todayKey(),items:freshItems(),log:[]};
+  PRODUCTS.forEach(p=>{const it=saved.items[p.key]||{};saved.items[p.key]={stock:Number(it.stock)||0,prod:Number(it.prod)||0,exit:Number(it.exit)||0};});
+  if(!Array.isArray(saved.log)) saved.log=[];
+  if(!saved.lastBackup) saved.lastBackup='';
+  return saved;
+}
+async function load(){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){}
+  if(!saved){
+    try{
+      const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
+      if(old&&old.items){saved={date:todayKey(),items:{},log:[]};PRODUCTS.forEach(p=>{const oi=old.items[p.key]||{};saved.items[p.key]={stock:Number(oi.stock)||0,prod:0,exit:0};});}
+    }catch(e){}
+  }
+  data=normalizeData(saved);
+  if(data.date!==todayKey()){
+    data.date=todayKey();PRODUCTS.forEach(p=>{data.items[p.key].prod=0;data.items[p.key].exit=0;});data.log=[];
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
+  }
+  // Local data is displayed immediately; remote load follows asynchronously.
+  setSyncStatus('connecting');
+  startSupabase();
+}
+function save(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
+  if(cloudReady && !applyingRemote) pushCloudState();
+}
+function applySyncConfig(){
+  const url=(document.getElementById('syncUrl').value||SUPABASE_URL).trim();
+  const key=document.getElementById('syncKey').value.trim();
+  if(!url||!key){toast('آدرس و کلید Supabase را وارد کنید','err');return;}
+  try{localStorage.setItem(SYNC_CONFIG_KEY,JSON.stringify({url,key}));}catch(e){}
+  cloudReady=false;supabaseClient=null;
+  setSyncStatus('connecting');startSupabase();
+  toast('تنظیمات اتصال ذخیره شد','ok');
+}
+
+function storageRisk(){
+  try{
+    const k='__kt'; localStorage.setItem(k,'1'); localStorage.removeItem(k);
+    return false;
+  }catch(e){ return true; }
+}
+
+/* ================== رندر ================== */
+function renderCards(){
+  const wrap = document.getElementById('cards');
+  wrap.innerHTML = PRODUCTS.map(p=>{
+    const it = data.items[p.key];
+    const cls = it.stock <= 0 ? 'zero' : (it.stock < 50 ? 'low' : '');
+    return `
+    <article class="pcard" style="--accent:${p.accent};--accent2:${p.accent2}">
+      <div class="pcard-head">
+        <div class="picon">${p.img}</div>
+        <div>
+          <div class="pname">${p.name}</div>
+          <div class="psub">${p.sub}</div>
+        </div>
+      </div>
+      <div class="stock-box">
+        <div class="lbl">موجودی انبار</div>
+        <span class="val ${cls}">${fa(it.stock)}</span>
+      </div>
+      <div class="pstats">
+        <div class="pill prod">تولید<b>${fa(it.prod)}</b></div>
+        <div class="pill exit">خروج<b>${fa(it.exit)}</b></div>
+      </div>
+      <button class="btn-add" onclick="openModal('${p.key}')">📝 ثبت آمار</button>
+    </article>`;
+  }).join('');
+}
+
+function renderSummary(){
+  let s=0, pr=0, ex=0;
+  PRODUCTS.forEach(p=>{ const it=data.items[p.key]; s+=it.stock; pr+=it.prod; ex+=it.exit; });
+  document.getElementById('sumStock').textContent = fa(s);
+  document.getElementById('sumProd').textContent = fa(pr);
+  document.getElementById('sumExit').textContent = fa(ex);
+  document.getElementById('todayDate').textContent = faDate();
+}
+
+function renderReport(){
+  document.getElementById('reportRows').innerHTML = PRODUCTS.map(p=>{
+    const it = data.items[p.key];
+    return `<div class="rrow" style="--accent:${p.accent}">
+      <div class="rname"><span class="dot"></span>${p.name}</div>
+      <div class="rvals">
+        <span class="g">تولید ${fa(it.prod)}</span>
+        <span class="r">خروج ${fa(it.exit)}</span>
+        <span class="s">موجودی ${fa(it.stock)}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHistory(){
+  const el = document.getElementById('histList');
+  if(!data.log.length){
+    el.innerHTML = `<div class="empty"><span class="big">📭</span>هنوز حرکتی امروز ثبت نشده است</div>`;
+    return;
+  }
+  el.innerHTML = data.log.map((l,i)=>({l,i})).reverse().map(({l,i})=>{
+    const p = PRODUCTS.find(x=>x.key===l.key) || {name:l.key, icon:'🧱'};
+    const isP = l.type==='prod';
+    return `<div class="hitem">
+      <div class="hicon ${isP?'p':'e'}">${isP?'+':'−'}</div>
+      <div class="hinfo">
+        <b>${p.name}</b>
+        <span>${isP?'تولید':'خروج'} • ${l.time}</span>
+      </div>
+      <div class="hqty ${isP?'p':'e'}">${isP?'+':'−'} ${fa(l.qty)}</div>
+      <button class="hdel" onclick="deleteLog(${i})" title="حذف این مورد">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function renderAll(){
+  const cfg=savedSyncConfig();
+  const urlEl=document.getElementById('syncUrl'), keyEl=document.getElementById('syncKey');
+  if(urlEl && !urlEl.value) urlEl.value=cfg.url||SUPABASE_URL;
+  if(keyEl && !keyEl.value) keyEl.value=cfg.key||SUPABASE_KEY;
+  renderCards();
+  renderSummary();
+  renderReport();
+  renderHistory();
+  renderBackupNote();
+}
+
+function renderBackupNote(){
+  const el = document.getElementById('backupNote');
+  if(!el) return;
+  if(!data.lastBackup){
+    el.className = 'backup-note warn';
+    el.textContent = '⚠️ هنوز پشتیبان نگرفته‌ای — همین حالا یک فایل پشتیبان بگیر';
+  } else {
+    el.className = 'backup-note';
+    el.textContent = '✅ آخرین پشتیبان‌گیری: ' + data.lastBackup;
+  }
+}
+
+/* ================== پشتیبان ================== */
+function backupJSON(){
+  return JSON.stringify({ app:'kavosh-beton-warehouse', version:3, exportedAt:new Date().toISOString(), data }, null, 2);
+}
+
+function markBackup(){
+  data.lastBackup = faDate() + ' — ' + new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  save();
+  renderBackupNote();
+}
+
+function backupFileName(){
+  const d = new Date();
+  return `kavosh-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+}
+
+function exportBackup(){
+  const blob = new Blob([backupJSON()], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = backupFileName();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1500);
+  markBackup();
+  toast('فایل پشتیبان ذخیره شد', 'ok');
+}
+
+async function shareBackup(){
+  const text = backupJSON();
+  const file = new File([text], backupFileName(), {type:'application/json'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({ files:[file], title:'پشتیبان انبار کاوش بتن', text:'فایل پشتیبان انبار' });
+      markBackup();
+      return;
+    }catch(e){}
+  }
+  // fallback: کپی متن پشتیبان
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(text); markBackup(); toast('متن پشتیبان کپی شد؛ در واتساپ بفرست', 'ok'); return; }catch(e){}
+  }
+  fallbackCopy(text);
+  markBackup();
+}
+
+function importBackup(ev){
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const parsed = JSON.parse(reader.result);
+      const incoming = parsed && parsed.data ? parsed.data : parsed;
+      if(!incoming || !incoming.items) throw new Error('bad');
+      if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')) return;
+      const fresh = { date:incoming.date || todayKey(), items:freshItems(), log:Array.isArray(incoming.log)?incoming.log:[], lastBackup:incoming.lastBackup||'' };
+      PRODUCTS.forEach(p=>{
+        const it = incoming.items[p.key] || {};
+        fresh.items[p.key] = { stock:Number(it.stock)||0, prod:Number(it.prod)||0, exit:Number(it.exit)||0 };
+      });
+      data = fresh;
+      save(); renderAll();
+      toast('پشتیبان با موفقیت بازیابی شد', 'ok');
+    }catch(e){
+      toast('فایل پشتیبان معتبر نیست', 'err');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ================== تب‌ها ================== */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-'+t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================== مدال ================== */
+function openModal(key){
+  activeKey = key;
+  const p = PRODUCTS.find(x=>x.key===key);
+  document.getElementById('mIcon').innerHTML = p.img;
+  document.getElementById('mIcon').style.background = `color-mix(in srgb, ${p.accent} 16%, #fff)`;
+  document.getElementById('mIcon').style.borderColor = `color-mix(in srgb, ${p.accent} 35%, #fff)`;
+  document.getElementById('mTitle').textContent = p.name;
+  document.getElementById('mSub').textContent = `موجودی فعلی: ${fa(data.items[key].stock)} عدد`;
+  document.getElementById('qty').value = "";
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('qty').focus(), 120);
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  activeKey = null;
+}
+
+function parseQty(v){
+  const map = {'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  const s = String(v).replace(/[۰-۹٠-٩]/g, c=>map[c]).replace(/[^\d]/g,'');
+  return s ? parseInt(s,10) : 0;
+}
+
+function setQty(n){ document.getElementById('qty').value = n ? fa(n) : ''; }
+function addQty(n){
+  const cur = parseQty(document.getElementById('qty').value);
+  setQty(cur + n);
+}
+
+document.getElementById('qty').addEventListener('input', e=>{
+  const n = parseQty(e.target.value);
+  e.target.value = n ? fa(n) : '';
+});
+
+function execute(type){
+  const qty = parseQty(document.getElementById('qty').value);
+  if(!qty || qty <= 0){
+    toast('لطفاً تعداد معتبر وارد کنید', 'err');
+    document.getElementById('qty').focus();
+    return;
+  }
+  const it = data.items[activeKey];
+  if(type === 'exit' && qty > it.stock){
+    toast('موجودی انبار کافی نیست (' + fa(it.stock) + ' عدد)', 'err');
+    return;
+  }
+  const p = PRODUCTS.find(x=>x.key===activeKey);
+  if(type === 'prod'){ it.prod += qty; it.stock += qty; }
+  else { it.exit += qty; it.stock -= qty; }
+
+  data.log.push({ key:activeKey, type, qty, time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}) });
+  save();
+  renderAll();
+  closeModal();
+  toast((type==='prod'?'تولید':'خروج') + ' ' + fa(qty) + ' عدد ' + p.name + ' ثبت شد', 'ok');
+}
+
+/* ================== گزارش ================== */
+function reportText(){
+  let t = `📊 گزارش تولید و انبار کاوش بتن\n📅 ${faDate()}\n\n`;
+  PRODUCTS.forEach(p=>{
+    const it = data.items[p.key];
+    t += `🔹 ${p.name}:\nتولید: ${fa(it.prod)} | خروج: ${fa(it.exit)}\n📦 موجودی نهایی: ${fa(it.stock)}\n\n`;
+  });
+  t += `— ارسال شده از اپلیکیشن کارگاه`;
+  return t;
+}
+
+function shareReport(){
+  const text = reportText();
+  if(navigator.share){
+    navigator.share({ title:'گزارش کارگاه کاوش بتن', text }).catch(()=>{});
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank');
+  }
+}
+
+function copyReport(){
+  const text = reportText();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast('متن گزارش کپی شد','ok')).catch(()=>fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('متن گزارش کپی شد','ok'); }
+  catch(e){ toast('کپی ناموفق بود','err'); }
+  document.body.removeChild(ta);
+}
+
+function deleteLog(i){
+  const l = data.log[i];
+  if(!l) return;
+  const p = PRODUCTS.find(x=>x.key===l.key);
+  if(!confirm(`این مورد حذف شود؟\n${p?p.name:l.key} — ${l.type==='prod'?'تولید':'خروج'} ${fa(l.qty)} عدد`)) return;
+  const it = data.items[l.key];
+  if(l.type === 'prod'){ it.prod = Math.max(0, it.prod - l.qty); it.stock -= l.qty; }
+  else { it.exit = Math.max(0, it.exit - l.qty); it.stock += l.qty; }
+  data.log.splice(i,1);
+  save(); renderAll();
+  toast('مورد از تاریخچه حذف شد', 'ok');
+}
+
+function resetToday(){
+  if(!confirm('تولید و خروج امروز همه محصولات صفر شود؟ (موجودی انبار حفظ می‌شود)')) return;
+  PRODUCTS.forEach(p=>{ data.items[p.key].prod = 0; data.items[p.key].exit = 0; });
+  data.log = [];
+  save(); renderAll();
+  toast('آمار امروز صفر شد', 'ok');
+}
+
+function clearHistory(){
+  if(!data.log.length){ toast('تاریخچه خالی است','err'); return; }
+  if(confirm('تاریخچه امروز پاک شود؟ (فقط لیست پاک می‌شود، موجودی و آمار تغییر نمی‌کند)')){
+    data.log = []; save(); renderHistory(); toast('تاریخچه پاک شد','ok');
+  }
+}
+
+/* ================== Toast ================== */
+let toastTimer = null;
+function toast(msg, kind){
+  const el = document.getElementById('toast');
+  el.className = 'toast ' + (kind||'');
+  el.innerHTML = (kind==='ok'?'✅ ':(kind==='err'?'⚠️ ':'')) + msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+/* ================== شروع ================== */
+load();
+renderAll();
+if(storageRisk()){
+  setTimeout(()=>toast('حالت ناشناس/محدود: با بستن مرورگر اطلاعات پاک می‌شود؛ پشتیبان بگیر','err'),600);
+}
+window.addEventListener('online', () => {
+  toast('اینترنت وصل شد، در حال همگام‌سازی...', 'ok');
+  setSyncStatus('connecting');
+  startSupabase();
+  if (typeof pushCloudState === 'function') pushCloudState();
+});
+</script>
+</body>
+</html>
